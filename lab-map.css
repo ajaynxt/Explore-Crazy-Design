@@ -137,3 +137,8 @@
 @media(prefers-reduced-motion:reduce){
  .project-live-tag i,.project-preview:before,.project-tile.filter-enter{animation:none!important}
 }
+
+/* Performance containment */
+.project-tile{content-visibility:auto;contain-intrinsic-size:340px 260px}
+.project-preview iframe{contain:strict}
+@media(max-width:680px){.project-tile{contain-intrinsic-size:360px 300px}}
