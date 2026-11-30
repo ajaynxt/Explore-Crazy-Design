@@ -1,0 +1,61 @@
+/* AJAYNXT presentation branding — visible, restrained, non-cluttered */
+.aj-brand-stamp{
+  display:inline-flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid var(--line);
+  border-radius:999px;background:rgba(12,13,18,.58);backdrop-filter:blur(14px);
+  box-shadow:0 10px 30px rgba(0,0,0,.12);font:900 9px/1 ui-monospace,monospace;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--ink)
+}
+.aj-brand-stamp img{width:20px;height:20px;object-fit:contain;display:block}
+.aj-brand-stamp small{font:800 8px/1 ui-monospace,monospace;color:var(--muted);letter-spacing:.08em}
+.aj-hero-brand{margin:0 0 14px}
+.aj-brand-corner{
+  position:absolute;right:12px;bottom:12px;z-index:22;display:flex;align-items:center;gap:7px;
+  padding:7px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(9,10,15,.62);backdrop-filter:blur(12px);color:#fff;
+  font:900 8px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 8px 22px rgba(0,0,0,.18);pointer-events:none
+}
+.aj-brand-corner img{width:15px;height:15px;object-fit:contain}
+.aj-brand-corner em{font-style:normal;color:#ffffffa8}
+.aj-brand-corner.light{
+  background:rgba(255,255,255,.72);color:#161616;border-color:rgba(0,0,0,.1)
+}
+.aj-brand-corner.light em{color:#1616168a}
+.aj-preview-strip{
+  position:absolute;left:12px;top:12px;z-index:22;display:flex;align-items:center;gap:7px;
+  padding:7px 9px;border-radius:999px;background:rgba(8,9,13,.72);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);
+  color:#fff;font:900 8px/1 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase
+}
+.aj-preview-strip:before{content:"●";color:var(--crazy-d);text-shadow:0 0 10px currentColor}
+.aj-section-signature{
+  display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:18px;
+  padding-top:12px;border-top:1px solid var(--line);color:var(--muted);
+  font:800 8px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase
+}
+.aj-section-signature b{color:var(--ink)}
+.aj-watermark{
+  position:absolute;right:-8px;top:50%;transform:translateY(-50%) rotate(-90deg);
+  transform-origin:center;font:950 8px/1 ui-monospace,monospace;letter-spacing:.16em;
+  color:rgba(255,255,255,.22);z-index:2;pointer-events:none;text-transform:uppercase
+}
+.project-tile .aj-brand-corner{right:10px;bottom:10px;transform:scale(.88);transform-origin:right bottom}
+.project-tile .project-cat{bottom:43px}
+.cinema-card .aj-brand-corner{bottom:14px;right:14px}
+.h-card .aj-brand-corner{bottom:15px;right:15px}
+.browser-scene .aj-brand-corner{bottom:13px;right:13px}
+.vault-card .aj-brand-corner{bottom:13px;right:13px}
+.vault-card .vault-copy{padding-right:108px}
+.hero-card .aj-brand-corner{bottom:14px;right:14px}
+html[data-crazy-theme="light"] .aj-brand-stamp{background:rgba(255,255,255,.66);color:#1d1d1f}
+html[data-crazy-theme="light"] .aj-brand-stamp small{color:#6c6b72}
+html[data-crazy-theme="light"] .aj-section-signature b{color:#222}
+@media(max-width:700px){
+  .aj-brand-corner{padding:6px 7px;font-size:7px}
+  .aj-brand-corner img{width:13px;height:13px}
+  .vault-card .vault-copy{padding-right:0}
+  .vault-card .aj-brand-corner{top:12px;bottom:auto;right:12px}
+  .project-tile .aj-brand-corner{display:none}
+  .aj-section-signature{display:block}
+  .aj-section-signature span{display:block;margin-top:6px}
+}
