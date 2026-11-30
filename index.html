@@ -472,19 +472,25 @@ html[data-crazy-theme="light"] .cinema-board{
 <div class="vault-copy"><h3>Wet glass<br>navigation.</h3><p>Moving active pill, caustic highlights and colorful ambient mesh.</p></div>
 </article>
 
-<article class="vault-card small reveal vault-portal">
-<span class="vault-label">03 / 3D door portal</span>
+<article class="vault-card full reveal vault-duo" id="vault-duo">
+<span class="vault-label">03 + 04 / interactive frame</span>
+<div class="vault-duo-tabs" role="tablist" aria-label="Portal and particle demos">
+<button type="button" class="is-active" data-vault-duo="portal" role="tab" aria-selected="true">3D PORTAL</button>
+<button type="button" data-vault-duo="particles" role="tab" aria-selected="false">PARTICLES</button>
+</div>
+
+<section class="vault-duo-panel vault-portal is-active" data-vault-duo-panel="portal">
 <div class="portal-photo"><img src="https://ajaynxt.com/assets/social-media/DgSqe1KTq3o.webp" alt="" loading="lazy"></div>
 <div class="portal-core" id="vault-portal-core"><div class="portal-glow"></div><div class="portal-door left"></div><div class="portal-door right"></div><i class="portal-line"></i><button class="portal-button" id="vault-portal-button" type="button">OPEN PORTAL</button></div>
-<div class="vault-copy"><h3>Open another<br>interface world.</h3><p>Perspective doors pivot in 3D and reveal a glowing scene behind them.</p></div>
-</article>
+<div class="vault-copy"><h3>Open another<br>interface world.</h3><p>Perspective doors pivot in 3D.</p></div>
+</section>
 
-<article class="vault-card large reveal vault-particles">
+<section class="vault-duo-panel vault-particles" data-vault-duo-panel="particles" aria-hidden="true">
 <img class="vault-photo-bg" src="https://ajaynxt.com/assets/social-media/DgSvQP8zSVF.webp" alt="" loading="lazy">
-<span class="vault-label">04 / morphing particle field</span>
 <canvas id="vault-particle-canvas" aria-label="Morphing colorful particle field"></canvas>
 <div class="particle-mode"><button type="button" data-particle-mode="sphere">SPHERE</button><button type="button" data-particle-mode="wave">WAVE</button><button type="button" data-particle-mode="spiral">SPIRAL</button></div>
-<div class="vault-copy"><h3>Shape made<br>from motion.</h3><p>Particles spring between sphere, wave and spiral states with changing color.</p></div>
+<div class="vault-copy"><h3>Shape made<br>from motion.</h3><p>Sphere, wave and spiral modes.</p></div>
+</section>
 </article>
 
 <article class="vault-card full reveal vault-slider">
