@@ -569,14 +569,14 @@ if(!reduce){hero?.addEventListener("pointermove",e=>point(hero,e,"--x","--y"));f
 document.querySelectorAll(".panel,.card3").forEach(p=>p.addEventListener("pointermove",e=>{const r=p.getBoundingClientRect(),rx=((e.clientY-r.top)/r.height-.5)*-3.5,ry=((e.clientX-r.left)/r.width-.5)*3.5;p.style.transform="perspective(950px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-4px)"}));
 document.querySelectorAll(".panel,.card3").forEach(p=>p.addEventListener("pointerleave",()=>p.style.transform=""));
 }
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>io.observe(el))}else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
 const sticky=document.getElementById("scroll-gallery"),track=document.getElementById("horizontal-track");
 function onScroll(){if(!reduce&&sticky&&track&&innerWidth>960){const r=sticky.getBoundingClientRect(),max=sticky.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/max)),travel=Math.max(0,track.scrollWidth-innerWidth+innerWidth*.12);track.style.transform="translate3d("+(-travel*p)+"px,0,0)"}document.querySelectorAll(".poster-word").forEach(w=>{const s=Number(w.dataset.speed||0),r=w.closest(".poster-canvas").getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight+r.height);w.style.transform="translate3d("+(p*innerWidth*s)+"px,0,0)"})}
 
 const topo=document.getElementById("topography-canvas"),topoShell=document.getElementById("topo-shell");
 if(topo&&topoShell){
   const ctx=topo.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);
-  let w=0,h=0,t=0,hover=0,pulse=0,mouseX=.5,mouseY=.5,rafTopo=0;
+  let w=0,h=0,t=0,hover=0,pulse=0,mouseX=.5,mouseY=.5,rafTopo=0,topoVisible=false;
   const lineCount=22,color=[79,124,255],tilt=32*Math.PI/180,speed=.25,elevation=1,glow=.6,fog=.35;
   function resizeTopo(){const r=topoShell.getBoundingClientRect();w=Math.max(1,Math.floor(r.width));h=Math.max(1,Math.floor(r.height));topo.width=Math.floor(w*dpr);topo.height=Math.floor(h*dpr);topo.style.width=w+"px";topo.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0)}
   function noise(x,z,time){return Math.sin(x*.013+time*.7)*18+Math.sin(z*.021-time*.45)*14+Math.sin((x+z)*.009+time*.25)*11}
@@ -604,13 +604,15 @@ if(topo&&topoShell){
     }
     ctx.restore();
     if(pulse>0)pulse*=.955;
-    rafTopo=requestAnimationFrame(drawTopo)
+    if(!reduce&&topoVisible&&!document.hidden)rafTopo=requestAnimationFrame(drawTopo)
   }
   topoShell.addEventListener("pointermove",e=>{const r=topoShell.getBoundingClientRect();mouseX=(e.clientX-r.left)/r.width;mouseY=(e.clientY-r.top)/r.height;hover+=(1-hover)*.22;topoShell.classList.add("is-lifted")});
   topoShell.addEventListener("pointerleave",()=>{hover=0;topoShell.classList.remove("is-lifted")});
   topoShell.addEventListener("click",()=>{pulse=1});
   new ResizeObserver(resizeTopo).observe(topoShell);resizeTopo();
-  if(!reduce)drawTopo();else{t=.4;drawTopo();cancelAnimationFrame(rafTopo)}
+  function updateTopo(){cancelAnimationFrame(rafTopo);if(topoVisible&&!document.hidden)drawTopo()}
+  if("IntersectionObserver" in window){new IntersectionObserver(([e])=>{topoVisible=e.isIntersecting;updateTopo()},{threshold:.02}).observe(topoShell)}else{topoVisible=true;updateTopo()}
+  document.addEventListener("visibilitychange",updateTopo);
 }
 
 const mixGrid=document.getElementById("mix-grid"),mixGlow=mixGrid?.querySelector(".grid-glow"),magBtn=document.getElementById("magnetic-btn");
@@ -712,7 +714,7 @@ function pick(){
  document.querySelectorAll(".film-label b").forEach((el,i)=>el.textContent=names[(nameIndex+i*2)%names.length].split(" / ")[0]);
 }
 pick();
-if(!reduce)setInterval(pick,5200);
+if(!reduce)setInterval(()=>{if(!document.hidden)pick()},5200);
 })();
 </script>
 <script>
