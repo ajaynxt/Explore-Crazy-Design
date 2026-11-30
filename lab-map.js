@@ -166,8 +166,8 @@ if("IntersectionObserver"in window){
  previewObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
    const frame=e.target;
    if(e.isIntersecting){clearTimeout(frame._unloadTimer);loadFrame(frame)}
-   else{clearTimeout(frame._unloadTimer);frame._unloadTimer=setTimeout(()=>unloadFrame(frame),2200)}
- }),{rootMargin:"650px 0px",threshold:.01});
+   else{clearTimeout(frame._unloadTimer);frame._unloadTimer=setTimeout(()=>unloadFrame(frame),800)}
+ }),{rootMargin:"120px 0px",threshold:.01});
  document.querySelectorAll(".project-preview iframe").forEach(f=>previewObserver.observe(f));
 }else document.querySelectorAll(".project-preview iframe").forEach(loadFrame);
 
