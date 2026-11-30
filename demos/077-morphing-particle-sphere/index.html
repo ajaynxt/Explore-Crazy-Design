@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Morphing Particle Sphere - Interactive 3D Text Animation</title>
+    <link rel="stylesheet" href="./style.css">
+
+  <style>.ajaynxt-demo-brand{position:fixed;right:10px;bottom:10px;z-index:2147483647;display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(5,7,12,.64);backdrop-filter:blur(10px);color:#fff;font:800 8px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none}.ajaynxt-demo-brand img{width:14px;height:14px;object-fit:contain}</style></head>
+    
+  <body>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/gsap.min.js"></script>
+    <div id="container"></div>
+    
+    <div class="input-container">
+        <div class="input-wrapper">
+            <input type="text" id="morphText" placeholder="Type something..." maxlength="20">
+            <button id="typeBtn">
+                <span class="button-content">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Create</span>
+                </span>
+            </button>
+        </div>
+    </div>
+    <script  src="./script.js"></script>
+
+  <div class="ajaynxt-demo-brand"><img src="https://ajaynxt.com/assets/brand/logo.png" alt=""><span>AJAYNXT · CRAZY LAB</span></div></body>
+  
+</html>
