@@ -24,7 +24,7 @@ function sliderMove(dir){sIndex=(sIndex+dir+sItems.length)%sItems.length;orbit?.
 byId("vault-slider-next")?.addEventListener("click",()=>sliderMove(1));byId("vault-slider-prev")?.addEventListener("click",()=>sliderMove(-1));sliderMove(0);
 
 /* product tilt */
-if(!reduce)document.querySelectorAll(".product-tilt").forEach(card=>{card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),rx=((e.clientY-r.top)/r.height-.5)*-12,ry=((e.clientX-r.left)/r.width-.5)*14;card.style.transform="perspective(900px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-4px)";card.style.boxShadow="0 28px 55px rgba(62,43,87,.2)"});card.addEventListener("pointerleave",()=>{card.style.transform="";card.style.boxShadow=""})});
+if(!reduce)document.querySelectorAll(".product-tilt,.photo-product-card").forEach(card=>{card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),rx=((e.clientY-r.top)/r.height-.5)*-12,ry=((e.clientX-r.left)/r.width-.5)*14;card.style.transform="perspective(900px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-4px)";card.style.boxShadow="0 28px 55px rgba(62,43,87,.2)"});card.addEventListener("pointerleave",()=>{card.style.transform="";card.style.boxShadow=""})});
 
 /* colorful spring cursor — canvas fallback to avoid heavy WebGL dependency */
 const cc=byId("vault-cursor-canvas");if(cc){const ctx=cc.getContext("2d"),host=cc.parentElement;let trail=Array.from({length:34},()=>({x:0,y:0})),target={x:0,y:0},visible=false,raf=0,hue=0;
