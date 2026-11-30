@@ -120,3 +120,25 @@
   .vault-particles{min-height:320px!important}
   .portal-core{height:195px}
 }
+
+/* 03 + 04 combined compact frame */
+.vault-duo{min-height:340px!important;position:relative}
+.vault-duo-tabs{position:absolute;top:12px;right:12px;z-index:40;display:flex;gap:5px;padding:4px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(8,9,13,.55);backdrop-filter:blur(12px)}
+.vault-duo-tabs button{border:0;background:transparent;color:#fff;padding:7px 10px;border-radius:999px;font:900 8px/1 ui-monospace,monospace;letter-spacing:.07em;cursor:pointer}
+.vault-duo-tabs button.is-active{background:#fff;color:#111}
+.vault-duo-panel{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,transform .45s var(--ease);transform:scale(.985)}
+.vault-duo-panel.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.vault-duo .vault-portal .portal-photo{inset:50px 10% 52px}
+.vault-duo .portal-core{width:min(62%,400px);height:180px;top:48%}
+.vault-duo .vault-particles .particle-mode{top:48px;right:12px}
+.vault-duo .vault-copy{bottom:11px}
+.vault-duo .vault-copy h3{font-size:clamp(22px,2.5vw,38px)}
+@media(max-width:700px){
+ .vault-duo{min-height:285px!important}
+ .vault-duo-tabs{top:9px;right:9px}
+ .vault-duo-tabs button{padding:6px 8px;font-size:7px}
+ .vault-duo .vault-portal .portal-photo{inset:42px 10px 48px}
+ .vault-duo .portal-core{width:70%;height:145px;top:48%}
+ .vault-duo .vault-particles .particle-mode{top:42px;right:8px}
+ .vault-duo .vault-copy h3{font-size:26px}
+}
