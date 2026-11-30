@@ -96,3 +96,27 @@
 .vault-cursor:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,245,230,.18),rgba(113,91,255,.14),rgba(20,18,28,.2));pointer-events:none}
 #vault-cursor-canvas,.vault-cursor .cursor-hint,.vault-cursor .vault-copy,.vault-cursor .vault-label{position:relative;z-index:2}
 @media(max-width:620px){.photo-product-stage{grid-template-columns:1fr}.photo-product-card{min-height:230px}}
+
+/* Compact featured Code Vault cards — desktop refinement */
+@media(min-width:1000px){
+  .vault-card{min-height:330px}
+  .vault-card.large{min-height:340px}
+  .vault-card.small{min-height:320px}
+  .vault-card.full{min-height:350px}
+  .vault-portal .portal-core{width:min(68%,430px);height:210px;top:46%}
+  .vault-portal .portal-photo{inset:10% 12% 12%}
+  .vault-particles{min-height:340px!important}
+  .vault-particles .vault-photo-bg{object-position:center 42%}
+  .vault-copy{bottom:13px}
+  .vault-copy h3{font-size:clamp(24px,2.8vw,42px)}
+  .vault-copy p{max-width:210px}
+  .particle-mode{top:12px;right:12px}
+  .vault-label{top:12px;left:12px}
+}
+@media(min-width:1400px){
+  .vault-card.large{min-height:320px}
+  .vault-card.small{min-height:300px}
+  .vault-card.full{min-height:330px}
+  .vault-particles{min-height:320px!important}
+  .portal-core{height:195px}
+}
