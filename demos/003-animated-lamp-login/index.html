@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lamp Login Animation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<style>.ajaynxt-demo-brand{position:fixed;right:10px;bottom:10px;z-index:2147483647;display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(5,7,12,.64);backdrop-filter:blur(10px);color:#fff;font:800 8px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none}.ajaynxt-demo-brand img{width:14px;height:14px;object-fit:contain}</style></head>
+<body>
+  <main class="room" id="room">
+    <div class="room-light" id="roomLight"></div>
+    <div class="fireflies" id="fireflies"></div>
+
+    <section class="lamp-side">
+      <div class="lamp-container" id="lampContainer">
+        <div class="lamp-glow"></div>
+        <div class="lamp-head"></div>
+        <div class="light-beam"></div>
+        <div class="lamp-stem"></div>
+        <div class="lamp-base"></div>
+        <div class="desk-surface"></div>
+
+        <svg class="string-svg" aria-hidden="true">
+          <path id="stringPath" d="M 0 0 L 0 80"></path>
+        </svg>
+
+        <div class="string-handle" id="stringHandle" aria-label="Pull lamp string"></div>
+      </div>
+    </section>
+
+    <section class="login-side">
+      <form class="glass login-card" id="loginForm">
+        <div class="glass-line"></div>
+
+        <div class="login-heading">
+          <h2>Welcome Back</h2>
+          <p>Enter your details to access your account</p>
+        </div>
+
+        <div class="inputs">
+          <label class="input-wrap">
+            <span class="input-icon user-icon" aria-hidden="true"></span>
+            <input type="text" placeholder="Username" autocomplete="username">
+          </label>
+
+          <label class="input-wrap">
+            <span class="input-icon mail-icon" aria-hidden="true"></span>
+            <input type="email" placeholder="Email Address" autocomplete="email">
+          </label>
+
+          <label class="input-wrap">
+            <span class="input-icon lock-icon" aria-hidden="true"></span>
+            <input type="password" placeholder="Password" autocomplete="current-password">
+          </label>
+        </div>
+
+        <button class="sign-in" type="submit">Sign In</button>
+
+        <div class="divider">
+          <span></span>
+          <b>OR CONTINUE WITH</b>
+          <span></span>
+        </div>
+
+        <div class="socials">
+          <button class="social-btn" type="button">
+            <span class="google-icon">G</span> Google
+          </button>
+          <button class="social-btn" type="button">
+            <span class="github-icon">●</span> GitHub
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+<div class="ajaynxt-demo-brand"><img src="https://ajaynxt.com/assets/brand/logo.png" alt=""><span>AJAYNXT · CRAZY LAB</span></div></body>
+</html>
