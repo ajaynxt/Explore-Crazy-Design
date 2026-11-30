@@ -1,12 +1,222 @@
 (()=>{"use strict";
-const projects=[{"title":"Diamond Restaurants","href":"https://diamondrestaurants.com/","img":"https://ajaynxt.com/assets/client-previews/diamond-home.webp","category":"client","industry":"Hospitality & retail"},{"title":"Wedding Shedding","href":"https://weddingshedding.in/","img":"https://ajaynxt.com/assets/client-previews/wedding-shedding-home.webp","category":"client","industry":"Wedding & media"},{"title":"Safar Sathi","href":"https://safarsathi.in/","img":"https://ajaynxt.com/assets/client-previews/safar-sathi-home.webp","category":"client","industry":"Travel & tourism"},{"title":"Design Rocket Certificates","href":"https://ajaynxt.com/design-rocket-certificates.html","img":"https://ajaynxt.com/assets/showcase-first-frames/design-rocket-certificates.webp?v=3","category":"motion","industry":"Education, AI & email marketing"},{"title":"Nadia’s Depot","href":"https://ajaynxt.com/nadia-depot.html","img":"https://ajaynxt.com/assets/showcase-first-frames/nadia-depot.webp?v=3","category":"motion","industry":"Product design & 3D portfolio"},{"title":"The Life of the Sun","href":"https://ajaynxt.com/sun-timeline.html","img":"https://ajaynxt.com/assets/showcase-first-frames/sun-timeline.webp?v=3","category":"motion","industry":"Interactive science & WebGL"},{"title":"3D Bank Cards","href":"https://ajaynxt.com/bank-cards.html","img":"https://ajaynxt.com/assets/showcase-first-frames/bank-cards.webp?v=3","category":"motion","industry":"Fintech & product UI"},{"title":"HIVEN Raw Honey","href":"https://ajaynxt.com/hiven.html","img":"https://ajaynxt.com/assets/showcase-first-frames/hiven.webp?v=3","category":"motion","industry":"Food & product storytelling"},{"title":"Logistics Freight Hero","href":"https://ajaynxt.com/freight-hero.html","img":"https://ajaynxt.com/assets/showcase-first-frames/freight-hero.webp?v=3","category":"motion","industry":"Logistics & transportation"},{"title":"Arriving Tomorrow","href":"https://ajaynxt.com/arriving-tomorrow.html","img":"https://ajaynxt.com/assets/showcase-first-frames/arriving-tomorrow.webp?v=3","category":"motion","industry":"Fashion & interactive social"},{"title":"Drift","href":"https://ajaynxt.com/drift.html","img":"https://ajaynxt.com/assets/showcase-first-frames/drift.webp?v=3","category":"motion","industry":"Productivity & SaaS"},{"title":"MAREN","href":"https://ajaynxt.com/maren.html","img":"https://ajaynxt.com/assets/showcase-first-frames/maren.webp?v=3","category":"motion","industry":"Fashion & editorial"},{"title":"KAIRN / Alpine 26","href":"https://ajaynxt.com/kairn.html","img":"https://ajaynxt.com/assets/showcase-first-frames/kairn.webp?v=3","category":"motion","industry":"Alpine sports & product"},{"title":"Reelmark","href":"https://ajaynxt.com/reelmark.html","img":"https://ajaynxt.com/assets/showcase-first-frames/reelmark.webp?v=3","category":"motion","industry":"Creator marketplace"},{"title":"Orvante","href":"https://ajaynxt.com/orvante.html","img":"https://ajaynxt.com/assets/showcase-first-frames/orvante.webp?v=3","category":"motion","industry":"Branding & editorial"},{"title":"Flowpath","href":"https://ajaynxt.com/flowpath.html","img":"https://ajaynxt.com/assets/showcase-first-frames/flowpath.webp?v=3","category":"motion","industry":"SaaS & wellness"},{"title":"SpaceEdu","href":"https://ajaynxt.com/spaceedu.html","img":"https://ajaynxt.com/assets/showcase-first-frames/spaceedu.webp?v=3","category":"motion","industry":"Space & education"},{"title":"Kai Renn / KR.ST","href":"https://ajaynxt.com/kai-renn.html","img":"https://ajaynxt.com/assets/showcase-first-frames/kai-renn.webp?v=3","category":"motion","industry":"Motion & brand design"},{"title":"Ethan Vale","href":"https://ajaynxt.com/ethan-vale.html","img":"https://ajaynxt.com/assets/showcase-first-frames/ethan-vale.webp?v=3","category":"motion","industry":"Wildlife & photography"},{"title":"OKTA/9","href":"https://ajaynxt.com/spin-product.html","img":"https://ajaynxt.com/assets/showcase-first-frames/spin-product.webp?v=3","category":"motion","industry":"Fashion & product"},{"title":"Noche Viva","href":"https://ajaynxt.com/noche-viva.html","img":"https://ajaynxt.com/assets/showcase-first-frames/noche-viva.webp?v=3","category":"motion","industry":"Travel & motion"},{"title":"Harborlux","href":"https://ajaynxt.com/harborlux.html","img":"https://ajaynxt.com/assets/showcase-first-frames/harborlux.webp?v=3","category":"motion","industry":"Luxury real estate"},{"title":"Stride","href":"https://ajaynxt.com/stride.html","img":"https://ajaynxt.com/assets/showcase-first-frames/stride.webp?v=3","category":"motion","industry":"Food & product"},{"title":"Blendy","href":"https://ajaynxt.com/blendy.html","img":"https://ajaynxt.com/assets/showcase-first-frames/blendy.webp?v=3","category":"motion","industry":"Food & product"},{"title":"Motion Lab","href":"https://ajaynxt.com/motion-lab.html","img":"https://ajaynxt.com/assets/showcase-first-frames/motion-lab.webp?v=3","category":"motion","industry":"Motion design"},{"title":"Studio Workspace","href":"https://ajaynxt.com/studio-workspace.html","img":"https://ajaynxt.com/assets/showcase-first-frames/studio-workspace.webp?v=3","category":"dashboard","industry":"Productivity"},{"title":"Frostgate Kitchen","href":"https://ajaynxt.com/frostgate-kitchen.html","img":"https://ajaynxt.com/assets/showcase-first-frames/frostgate-kitchen.webp?v=3","category":"motion","industry":"Hospitality & motion"},{"title":"NovaAI","href":"https://ajaynxt.com/nova-ai.html","img":"https://ajaynxt.com/assets/showcase-first-frames/nova-ai.webp?v=3","category":"motion","industry":"AI & technology"},{"title":"Try the Look","href":"https://ajaynxt.com/runway.html","img":"https://ajaynxt.com/assets/showcase-first-frames/runway.webp?v=3","category":"motion","industry":"Fashion & e-commerce"},{"title":"Embers Foundry","href":"https://ajaynxt.com/embers-foundry.html","img":"https://ajaynxt.com/assets/showcase-first-frames/embers-foundry.webp?v=3","category":"motion","industry":"Creative & cinematic"},{"title":"Savarra","href":"https://ajaynxt.com/savarra.html","img":"https://ajaynxt.com/assets/showcase-first-frames/savarra.webp?v=3","category":"motion","industry":"Hospitality & investment concept"},{"title":"Atelia","href":"https://ajaynxt.com/atelia.html","img":"https://ajaynxt.com/assets/showcase-first-frames/atelia.webp?v=3","category":"motion","industry":"Fashion retail & spatial commerce"},{"title":"TearTicket","href":"https://ajaynxt.com/tear-ticket.html","img":"https://ajaynxt.com/assets/showcase-first-frames/tear-ticket.webp?v=3","category":"motion","industry":"Interactive ticket design"},{"title":"FolderFloat","href":"https://ajaynxt.com/folder-float.html","img":"https://ajaynxt.com/assets/showcase-first-frames/folder-float.webp?v=3","category":"motion","industry":"Interactive workspace UI"},{"title":"AccordionGallery","href":"https://ajaynxt.com/accordion-gallery.html","img":"https://ajaynxt.com/assets/showcase-first-frames/accordion-gallery.webp?v=3","category":"motion","industry":"Interactive image gallery"},{"title":"Gridwork Co","href":"https://ajaynxt.com/gridwork.html","img":"https://ajaynxt.com/assets/showcase-first-frames/gridwork.webp?v=3","category":"motion","industry":"Freelance marketplace onboarding"},{"title":"Aurai","href":"https://ajaynxt.com/aurai.html","img":"https://ajaynxt.com/assets/showcase-first-frames/aurai.webp?v=3","category":"motion","industry":"AI wellness landing page"},{"title":"Coffee Profile","href":"https://ajaynxt.com/coffee-profile.html","img":"https://ajaynxt.com/assets/showcase-first-frames/coffee-profile.webp?v=3","category":"motion","industry":"Mobile coffee app"},{"title":"Travel Moments","href":"https://ajaynxt.com/travel-moments.html","img":"https://ajaynxt.com/assets/showcase-first-frames/travel-moments.webp?v=3","category":"motion","industry":"Mobile travel app"},{"title":"CARGOX GROUP","href":"https://ajaynxt.com/cargox.html","img":"https://ajaynxt.com/assets/showcase-first-frames/cargox.webp?v=3","category":"motion","industry":"Mobile logistics website"},{"title":"nuvo","href":"https://ajaynxt.com/nuvo.html","img":"https://ajaynxt.com/assets/showcase-first-frames/nuvo.webp?v=3","category":"motion","industry":"Freelance banking"},{"title":"Pricing Section","href":"https://ajaynxt.com/pricing-section.html","img":"https://ajaynxt.com/assets/showcase-first-frames/pricing-section.webp?v=3","category":"motion","industry":"SaaS pricing component"},{"title":"Leon Vasari","href":"https://ajaynxt.com/leon-vasari.html","img":"https://ajaynxt.com/assets/showcase-first-frames/leon-vasari.webp?v=3","category":"motion","industry":"Film & editorial"},{"title":"Michael Smith","href":"https://ajaynxt.com/michael-smith.html","img":"https://ajaynxt.com/assets/showcase-first-frames/michael-smith.webp?v=3","category":"motion","industry":"Creative portfolio"},{"title":"Prosthetics","href":"https://ajaynxt.com/prosthetics.html","img":"https://ajaynxt.com/assets/showcase-first-frames/prosthetics.webp?v=3","category":"motion","industry":"Healthcare & assistive technology"},{"title":"Maya Lind","href":"https://ajaynxt.com/maya-lind.html","img":"https://ajaynxt.com/assets/showcase-first-frames/maya-lind.webp?v=3","category":"motion","industry":"Designer portfolio"},{"title":"Boomerang","href":"https://ajaynxt.com/boomerang.html","img":"https://ajaynxt.com/assets/showcase-first-frames/boomerang.webp?v=3","category":"motion","industry":"Financial AI platform"},{"title":"Elo One","href":"https://ajaynxt.com/elo-one.html","img":"https://ajaynxt.com/assets/showcase-first-frames/elo-one.webp?v=3","category":"motion","industry":"Growth agency results"},{"title":"Nexora","href":"https://ajaynxt.com/nexora.html","img":"https://ajaynxt.com/assets/showcase-first-frames/nexora.webp?v=3","category":"motion","industry":"SaaS dashboard landing"},{"title":"AERIS Sky Homes","href":"https://ajaynxt.com/aeris.html","img":"https://ajaynxt.com/assets/showcase-first-frames/aeris.webp?v=3","category":"motion","industry":"Luxury real estate"},{"title":"VirtualFit","href":"https://ajaynxt.com/virtualfit.html","img":"https://ajaynxt.com/assets/showcase-first-frames/virtualfit.webp?v=3","category":"motion","industry":"Spatial fashion shopping"},{"title":"Offcut","href":"https://ajaynxt.com/offcut.html","img":"https://ajaynxt.com/assets/showcase-first-frames/offcut.webp?v=3","category":"motion","industry":"Streetwear fashion"},{"title":"Novu London","href":"https://ajaynxt.com/novu.html","img":"https://ajaynxt.com/assets/showcase-first-frames/novu.webp?v=3","category":"motion","industry":"Digital fashion"},{"title":"Beauty Categories","href":"https://ajaynxt.com/beauty-categories.html","img":"https://ajaynxt.com/assets/showcase-first-frames/beauty-categories.webp?v=3","category":"motion","industry":"Beauty e-commerce"},{"title":"Celestique Jewellery","href":"https://jewellery.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-04.webp","category":"website","industry":"Luxury retail"},{"title":"Rajmahal Lake Palace","href":"https://hotel.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-05.webp","category":"website","industry":"Luxury hospitality"},{"title":"Mediora Diagnostics","href":"https://diagnostic.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-06.webp","category":"website","industry":"Diagnostics"},{"title":"Stonecrest Developers","href":"https://construction.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-07.webp","category":"website","industry":"Construction"},{"title":"CasaForma Living","href":"https://furniture.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-08.webp","category":"website","industry":"Interiors & furniture"},{"title":"Solvanta Energy","href":"https://solar.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-09.webp","category":"website","industry":"Solar energy"},{"title":"Aurevia Retreat & Spa","href":"https://stay.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-10.webp","category":"website","industry":"Resort & wellness"},{"title":"Velora Health Institute","href":"https://health.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-11.webp","category":"website","industry":"Multi-speciality hospital"},{"title":"Arclune Estates","href":"https://realty.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-12.webp","category":"website","industry":"Luxury real estate"},{"title":"Velune Skin","href":"https://shop.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-13.webp","category":"website","industry":"D2C e-commerce"},{"title":"Nexora Academy","href":"https://academy.2.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-14.webp","category":"website","industry":"Coaching & learning"},{"title":"Meroza Kitchen","href":"https://food.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-15.webp","category":"website","industry":"Food ordering"},{"title":"Aureon Motors","href":"https://auto.2.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-16.webp","category":"website","industry":"Automobile"},{"title":"Real Estate / Property","href":"https://estate.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-17.webp","category":"website","industry":"Property website"},{"title":"Wedding Planner / Photographer","href":"https://wedding.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-18.webp","category":"website","industry":"Wedding service"},{"title":"Salon / Spa / Beauty","href":"https://salon.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-19.webp","category":"website","industry":"Beauty service"},{"title":"Travel / Homestay","href":"https://travel.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-20.webp","category":"website","industry":"Travel & hospitality"},{"title":"Interior Designer / Architect","href":"https://interior.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-21.webp","category":"website","industry":"Architecture & interiors"},{"title":"Fashion / Product Store","href":"https://store.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-22.webp","category":"website","industry":"Retail e-commerce"},{"title":"SaaS / Business Software","href":"https://saas.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-23.webp","category":"website","industry":"SaaS"},{"title":"Restaurant / Cafe","href":"https://restaurant.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-24.webp","category":"website","industry":"Food & hospitality"},{"title":"Fitness / Gym","href":"https://fitness.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-25.webp","category":"website","industry":"Fitness service"},{"title":"Clinic / Doctor","href":"https://clinic.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-26.webp","category":"website","industry":"Healthcare clinic"},{"title":"Lawyer / Legal Consultant","href":"https://legal.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-27.webp","category":"website","industry":"Legal professional"},{"title":"Eye Care Website","href":"https://eye.ajaynxt.com/","img":"https://ajaynxt.com/assets/demo-previews/demo-28.webp","category":"website","industry":"Eye clinic"}];
-const labels={client:"Client website",website:"Website concept",motion:"Interactive UI/UX",dashboard:"Dashboard demo"};
-const grid=document.getElementById("experiment-grid"),search=document.getElementById("library-search"),meta=document.getElementById("library-meta"),empty=document.getElementById("library-empty");if(!grid)return;
-const filters=[...document.querySelectorAll("[data-library-filter]")];let category="all",page=0;const pageSize=12;
-const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
-const pager=make("div","library-pagination"),prev=make("button","","← Previous"),next=make("button","","Next →"),counter=make("span");prev.type=next.type="button";counter.setAttribute("aria-live","polite");pager.append(prev,counter,next);grid.after(pager);
-function card(p){const a=make("a","real-site-card");a.href=p.href;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Open "+p.title+" live website");const cover=make("div","real-site-cover"),fallback=make("span","real-site-fallback",p.title);cover.append(fallback);if(p.img){const img=make("img");img.alt="";img.loading="lazy";img.decoding="async";img.width=960;img.height=600;img.addEventListener("error",()=>img.remove(),{once:true});img.src=p.img;cover.append(img)}const body=make("div","real-site-body"),tag=make("small","",labels[p.category]),title=make("h3","",p.title),link=make("div","real-site-link");link.append(make("span","",new URL(p.href).hostname),make("span","","Open live ↗"));body.append(tag,title,link);a.append(cover,body);return a}
-function render(){const q=(search?.value||"").trim().toLowerCase(),list=projects.filter(p=>(category==="all"||p.category===category)&&(!q||[p.title,p.industry,p.href].join(" ").toLowerCase().includes(q))),pages=Math.max(1,Math.ceil(list.length/pageSize));page=Math.max(0,Math.min(page,pages-1));grid.replaceChildren(...list.slice(page*pageSize,(page+1)*pageSize).map(card));if(meta)meta.textContent=list.length+" / "+projects.length+" projects";empty?.classList.toggle("is-on",!list.length);pager.hidden=!list.length;prev.disabled=page===0;next.disabled=page>=pages-1;counter.textContent="Page "+(page+1)+" / "+pages;}
-function choose(k){category=k;page=0;for(const b of filters){const on=b.dataset.libraryFilter===k;b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",String(on))}render()}
-filters.forEach(b=>b.addEventListener("click",()=>choose(b.dataset.libraryFilter)));document.querySelectorAll("[data-lab-filter]").forEach(b=>b.addEventListener("click",()=>{choose(b.dataset.labFilter);document.getElementById("all-experiments")?.scrollIntoView({block:"start"})}));search?.addEventListener("input",()=>{page=0;render()});prev.addEventListener("click",()=>{page--;render()});next.addEventListener("click",()=>{page++;render()});render();
+const titles=`3D Animated Carousel
+404 Page Not Found
+Animated Lamp Login
+Animated Login Form 1
+Animated Login Register Form TCW
+Animated TCW Heart
+Apple iPhone Animation TCW
+Apple Liquid Bar
+Authentication Lock Design
+Bat Pixel TCW
+Bicycle Preloader
+Bike Product Card
+Birthday Cake TCW
+Blooming Night Garden Animation
+Book Portfolio Website TCW
+Bow Game
+Break The Glass
+Butterflies
+Butterfly Background
+Car Showroom
+Change Theme Button
+Christmas Tree Animation
+Christmas Tree TCW
+Circle Gallery
+Circular Board
+Clock Modern Way
+Color Avalanche
+Creepy Button TCW
+Crystal Heart Animation TCW
+Custom Windows 10 Loader
+Cute Lamp Login
+Deadline Loading
+Digital Creatures
+Disney Logo Animation
+Do You Love Me Code
+Dragon Cursor Animation
+Drive Mad Game
+ExpandingMenu
+Fire Footer
+Fireworks Launcher TCW
+Fireworks V2.0
+For You My Love
+Funny Candle Animation
+Funny Toggles TCW
+Futuristic 3D Doors Portal
+Galactic Black Hole
+Ganesh Animation
+Ghost Cursor
+Ghost Halloween
+Globe Animation
+Glowing Animated Login Form
+Happy Janmashtami
+Happy New Year 2026
+Happy New Year Gift TCW
+Heart Of Love TCW
+Hexagon Forming Particles
+Impossible LightBulb
+Infinite Hearts
+Infinity Loop Loading
+Interactive Bulb Ghost
+Interactive Dragon
+Interactive Gaming Slider
+Interactive Heart Animation TCW
+Interactive Spiral Animation
+Legend Login Form
+Let It Draw
+Let It Snow Flakes
+Light
+Loading Spin TCW
+Login Lamp TCW Moderna
+Love Letter 2 Code
+Love Responsive Animation Code
+Magic Navigation Menu Indicator V3
+Mars Landing CSS
+Message Crush
+Mix and Match Halloween
+Morphing Particle Sphere
+Musical Birthday Wish
+Neon Heart TCW
+Neural Colored Simulation
+Nike Product Card Parallax 3D
+Order Button Animation
+Particle Sphere TCW
+Pastry For Pritha
+Pepsi Logo TCW
+Periodic Table Animation TCW
+Pure CSS3 Star Wars Lightsaber Checkboxes
+Realistic Spider TCW
+Robot Toggle
+Roll A Dice
+Rotating Chrismas Tree
+Rube Goldberg
+Santa Helperchristmas
+Scorpion Interactive Cursor
+Shadow Cursor TCW
+Shapes Particles TCW
+Side By Side Perspective Loader TCW
+Slink Mouse Cursor
+Slowed Horse Animation TCW
+Smoke Ring
+Snow Fox Animation
+Snowflakes Background
+Social Share Menu
+Spider Clock
+Spider Cursor Animation
+Stack Game
+Stone Paper And Scissors
+Street Lamp 3D
+Subway Surfers Game
+Sunflower Animation Code
+Swing Christmas Tree TCW
+Switch
+TCW Colorful Tubes Cursor
+Tentacles
+The Cube TCW
+Timed Card
+Tube Clock TCW
+Tubes Multicolor Cursor TCW
+Tuggable Light Bulb GSAP Draggable MorphSVG
+Upside-Down Cat Animation
+Will You Be My Valentine`.split("\n");
+
+function slugify(s){return s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g,"").replace(/_/g,"-").trim().replace(/\s+/g,"-").replace(/-+/g,"-")}
+function category(title){const s=title.toLowerCase();
+ if(/cursor|interactive dragon|realistic spider|scorpion|tubes multicolor|colorful tubes|slink mouse|ghost cursor|shadow cursor/.test(s))return"cursor";
+ if(/ game|game|subway surfers|roll a dice|stone paper|stack game|bow game|drive mad/.test(s))return"games";
+ if(/login|register|authentication|loader|loading|toggle|button|navigation|menu|switch|clock|404|footer|social share|deadline/.test(s))return"ui";
+ if(/3d|cube|mars landing|portal|product card|perspective/.test(s))return"3d";
+ if(/particle|black hole|globe|spiral|simulation|smoke|avalanche|digital creatures|tentacles|butterfl|neural|hexagon|fireworks|snowflake/.test(s))return"particles";
+ if(/carousel|gallery|showroom|portfolio|timed card|iphone animation|circular board|bicycle preloader|bike product/.test(s))return"gallery";
+ if(/birthday|christmas|new year|love|valentine|ganesh|janmashtami|heart|pastry|sunflower|candle|gift|snow fox|horse|cat animation|star wars/.test(s))return"stories";
+ return"experiments"
+}
+const labels={all:"All 121","3d":"3D / Depth",particles:"Particles",ui:"UI / Interface",cursor:"Cursor",gallery:"Gallery",games:"Games",stories:"Stories",experiments:"Experiments"};
+const assetRoot=new URL(".",document.currentScript.src);
+const projects=titles.map((title,i)=>{const id=i+1,slug=String(id).padStart(3,"0")+"-"+slugify(title);return{id,title,slug,category:category(title),path:new URL("demos/"+slug+"/",assetRoot).href,poster:new URL("previews/"+slug+".jpg",assetRoot).href}});
+const counts=projects.reduce((a,p)=>(a[p.category]=(a[p.category]||0)+1,a),{});
+const grid=document.getElementById("experiment-grid"),meta=document.getElementById("library-meta"),search=document.getElementById("library-search"),empty=document.getElementById("library-empty");
+let active="all",page=0;const pageSize=12;let allMatches=[];const pagination=document.getElementById("library-pagination");
+
+if(grid){
+ grid.innerHTML=projects.map(p=>`<article class="project-tile" data-id="${p.id}" data-cat="${p.category}" data-title="${p.title.toLowerCase()}">
+   <div class="project-preview">
+     <div class="project-live-mount" data-src="${p.path}" data-title="${p.title}" aria-hidden="true"><div class="aj-demo-art" aria-hidden="true"><i></i><i></i><i></i></div><span class="project-preview-wait"><b>${p.title}</b><small>Animated source preview</small></span></div>
+     <span class="project-live-tag"><i></i> LIVE / ${String(p.id).padStart(3,"0")}</span>
+     <button class="project-open" type="button" data-open-demo="${p.id}">OPEN DEMO ↗</button>
+   </div>
+   <div class="project-info">
+     <div><small>AJAYNXT / CRAZY LAB</small><h3>${p.title}</h3></div>
+     <span class="project-cat">${labels[p.category]}</span>
+   </div>
+ </article>`).join("");
+}
+
+const filterButtons=[...document.querySelectorAll("[data-library-filter]")];
+if(filterButtons.length){
+ const wrap=document.createElement("div");wrap.className="library-tabs";wrap.setAttribute("role","tablist");wrap.setAttribute("aria-label","Animation categories");
+ filterButtons[0].before(wrap);
+ filterButtons.forEach(btn=>{btn.setAttribute("role","tab");btn.setAttribute("aria-selected",btn.classList.contains("is-active")?"true":"false");wrap.append(btn)});
+}
+
+/* Bound live preview workload; all 121 remain searchable and openable. */
+let previewObserver,queued=0;
+const nearby=new Set(),mounted=new Set();
+const budget=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?0:matchMedia("(max-width:760px)").matches?2:4;
+function unloadFrame(host){if(!host)return;host.querySelector("iframe")?.remove();mounted.delete(host);host.closest(".project-preview")?.classList.remove("is-loaded")}
+function loadFrame(host){if(!host||mounted.has(host)||host.closest(".project-tile")?.hidden)return;const frame=document.createElement("iframe");frame.title=host.dataset.title+" animated preview";frame.tabIndex=-1;frame.setAttribute("aria-hidden","true");frame.setAttribute("sandbox","allow-scripts");frame.setAttribute("referrerpolicy","no-referrer");frame.addEventListener("load",()=>{if(frame.isConnected)host.closest(".project-preview")?.classList.add("is-loaded")},{once:true});frame.src=host.dataset.src;host.append(frame);mounted.add(host)}
+function syncPreviews(){queued=0;const middle=innerHeight/2;const eligible=[...nearby].filter(el=>!el.closest(".project-tile")?.hidden&&!document.hidden&&!document.getElementById("demo-modal")?.open).map(el=>{const r=el.getBoundingClientRect();return{el,rank:Math.abs((r.top+r.bottom)/2-middle)}}).sort((a,b)=>a.rank-b.rank).slice(0,budget()).map(x=>x.el);const keep=new Set(eligible);for(const el of mounted)if(!keep.has(el))unloadFrame(el);for(const el of eligible)loadFrame(el)}
+function queuePreviews(){if(!queued)queued=requestAnimationFrame(syncPreviews)}
+if("IntersectionObserver"in window){previewObserver=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)nearby.add(e.target);else nearby.delete(e.target)}queuePreviews()},{rootMargin:"0px",threshold:0});}
+else{function scan(){nearby.clear();document.querySelectorAll(".project-live-mount").forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>=0&&r.top<=innerHeight&&!el.closest(".project-tile")?.hidden)nearby.add(el)});queuePreviews()}addEventListener("scroll",scan,{passive:true});scan()}
+addEventListener("resize",queuePreviews,{passive:true});document.addEventListener("visibilitychange",queuePreviews);
+function animateVisible(){const els=[...document.querySelectorAll(".project-tile:not([hidden])")];for(const el of els)el.classList.remove("filter-enter");requestAnimationFrame(()=>{els.slice(0,8).forEach((el,i)=>{el.style.animationDelay=i*25+"ms";el.classList.add("filter-enter")})})}
+const tiles=[...document.querySelectorAll(".project-tile")];
+grid?.querySelectorAll(".project-poster").forEach(img=>{img.addEventListener("error",()=>img.hidden=true,{once:true})});
+function render(reset=false){
+ if(reset)page=0;
+ const q=(search?.value||"").trim().toLowerCase();
+ allMatches=tiles.filter(el=>(active==="all"||el.dataset.cat===active)&&(!q||el.dataset.title.includes(q)));
+ const pages=Math.max(1,Math.ceil(allMatches.length/pageSize));page=Math.max(0,Math.min(page,pages-1));
+ const shown=new Set(allMatches.slice(page*pageSize,(page+1)*pageSize));
+ for(const el of tiles){const show=shown.has(el),host=el.querySelector(".project-live-mount");el.hidden=!show;if(show){previewObserver?.observe(host);if(!previewObserver)nearby.add(host)}else{previewObserver?.unobserve(host);nearby.delete(host);unloadFrame(host)}}
+ if(meta)meta.textContent=allMatches.length?String(page*pageSize+1)+"–"+Math.min((page+1)*pageSize,allMatches.length)+" of "+allMatches.length+" / 121 projects":"0 / 121 projects";
+ empty?.classList.toggle("is-on",allMatches.length===0);
+ if(pagination){pagination.hidden=allMatches.length<=pageSize;pagination.innerHTML='<button type="button" data-page-step="-1" '+(page===0?'disabled':'')+'>← Previous</button><span>Page '+(page+1)+' / '+pages+'</span><button type="button" data-page-step="1" '+(page>=pages-1?'disabled':'')+'>Next →</button>'}
+ queuePreviews();animateVisible();
+}
+pagination?.addEventListener("click",e=>{const b=e.target.closest("[data-page-step]");if(!b||b.disabled)return;page+=Number(b.dataset.pageStep);render();document.getElementById("all-experiments")?.scrollIntoView({block:"start",behavior:"auto"})});
+filterButtons.forEach(btn=>btn.addEventListener("click",()=>{
+ active=btn.dataset.libraryFilter;
+ filterButtons.forEach(x=>{const on=x===btn;x.classList.toggle("is-active",on);x.setAttribute("aria-selected",on?"true":"false")});
+ render(true);
+}));
+search?.addEventListener("input",()=>render(true));
+
+document.querySelectorAll(".lab-branch[data-lab-filter]").forEach(btn=>btn.addEventListener("click",()=>{
+ active=btn.dataset.labFilter;
+ const target=document.querySelector('[data-library-filter="'+active+'"]');target?.click();
+ document.getElementById("all-experiments")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}));
+document.querySelectorAll("[data-branch-count]").forEach(el=>{const k=el.dataset.branchCount;el.textContent=(counts[k]||0)+" live demos"});
+
+/* full demo modal */
+const modal=document.createElement("dialog");modal.className="demo-modal";modal.id="demo-modal";
+modal.innerHTML=`<div class="demo-modal-shell"><div class="demo-modal-top"><div><small>AJAYNXT / CRAZY LAB</small><b id="demo-modal-title">LIVE DEMO</b></div><div class="demo-modal-actions"><a id="demo-new-tab" target="_blank" rel="noopener">OPEN NEW TAB ↗</a><button id="demo-modal-close" type="button" aria-label="Close demo">×</button></div></div><div class="demo-modal-stage"><iframe id="demo-modal-frame" sandbox="allow-scripts" title="AJAYNXT animation demo"></iframe></div></div>`;
+document.body.append(modal);
+const modalFrame=modal.querySelector("#demo-modal-frame"),modalTitle=modal.querySelector("#demo-modal-title"),newTab=modal.querySelector("#demo-new-tab");
+function openDemo(id){
+ const p=projects.find(x=>x.id===Number(id));if(!p)return;
+ modalTitle.textContent=String(p.id).padStart(3,"0")+" / "+p.title;const link=new URL(location.href);link.searchParams.set("demo",String(p.id));link.hash="all-experiments";newTab.href=link.href;modalFrame.src=p.path;
+ if(typeof modal.showModal==="function")modal.showModal();else modal.setAttribute("open","");queuePreviews();
+}
+function closeDemo(){if(modal.open&&modal.close)modal.close();else modal.removeAttribute("open");modalFrame.src="about:blank"}
+grid?.addEventListener("click",e=>{const b=e.target.closest("[data-open-demo]");if(b)openDemo(b.dataset.openDemo)});
+modal.querySelector("#demo-modal-close")?.addEventListener("click",closeDemo);
+modal.addEventListener("click",e=>{if(e.target===modal)closeDemo()});
+modal.addEventListener("close",()=>{modalFrame.src="about:blank";queuePreviews()});
+render();
+const requested=Number(new URLSearchParams(location.search).get("demo"));if(requested>=1&&requested<=projects.length)openDemo(requested);
+fetch(new URL("demo-audit.json",assetRoot)).then(r=>r.ok?r.json():null).then(data=>{if(!data)return;for(const item of data.projects||[]){if(!item.missing||!item.missing.length)continue;const tile=grid?.querySelector('[data-id="'+item.id+'"]');if(!tile)continue;const note=document.createElement("small");note.className="project-source-note";note.textContent="Some original assets unavailable";tile.querySelector(".project-info")?.append(note)}}).catch(()=>{});
 })();
