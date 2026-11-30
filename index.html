@@ -386,6 +386,7 @@ html[data-crazy-theme="light"] .cinema-board{
 </style>
 <link rel="stylesheet" href="/code-vault.css">
 <link rel="stylesheet" href="/lab-map.css">
+<link rel="stylesheet" href="/brand-system.css">
 </head>
 <body>
 <div class="noise"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
@@ -710,5 +711,6 @@ if(!reduce)setInterval(pick,5200);
 (()=>{const root=document.documentElement,btn=document.getElementById("crazy-theme-toggle");const saved=localStorage.getItem("crazy_theme")||"dark";const apply=t=>{root.dataset.crazyTheme=t;if(btn)btn.textContent=t==="dark"?"LIGHT":"BLACK";document.querySelector('meta[name="theme-color"]')?.setAttribute("content",t==="dark"?"#08090d":"#f1eee7")};apply(saved);btn?.addEventListener("click",()=>{const t=root.dataset.crazyTheme==="dark"?"light":"dark";localStorage.setItem("crazy_theme",t);apply(t)})})();
 </script><script src="/code-vault.js" defer></script>
 <script src="/lab-map.js" defer></script>
+<script src="/brand-system.js" defer></script>
 </body>
 </html>
