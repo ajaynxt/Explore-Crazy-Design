@@ -20,7 +20,7 @@ document.querySelectorAll(".vault-card").forEach(el=>corner(el));
 document.querySelectorAll(".h-card").forEach(el=>{corner(el);strip(el,"AJAYNXT / LIVE UI")});
 document.querySelectorAll(".browser-scene").forEach(el=>{corner(el);strip(el,"AJAYNXT / LIVE WEB")});
 document.querySelectorAll(".cinema-card").forEach(el=>corner(el));
-document.querySelectorAll(".project-tile").forEach(el=>corner(el));
+
 const heroCard=document.querySelector(".hero-card");
 corner(heroCard);
 if(heroCard&&!heroCard.querySelector(".aj-hero-lockup")){
@@ -40,7 +40,7 @@ if(vault&&!vault.querySelector(".aj-section-signature")){
 const lib=document.querySelector("#all-experiments .library-shell");
 if(lib&&!lib.querySelector(".aj-section-signature")){
   const d=document.createElement("div");d.className="aj-section-signature";d.style.padding="14px 18px 18px";
-  d.innerHTML='<b>AJAYNXT / 121-PROJECT INDEX</b><span>Original source names retained · presentation reorganised for the AJAYNXT Crazy Lab.</span>';
+  d.innerHTML='<b>AJAYNXT / 121-PROJECT LIBRARY</b><span>Original source names retained · presentation reorganised for the AJAYNXT Crazy Lab.</span>';
   lib.appendChild(d);
 }
 })();

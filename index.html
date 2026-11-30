@@ -389,6 +389,7 @@ html[data-crazy-theme="light"] .cinema-board{
 <link rel="stylesheet" href="/brand-system.css">
 <link rel="stylesheet" href="/mobile-polish.css">
 <link rel="stylesheet" href="/kinetic-type-fix.css">
+<link rel="stylesheet" href="/audit-polish.css">
 </head>
 <body>
 <div class="noise"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
@@ -520,7 +521,7 @@ html[data-crazy-theme="light"] .cinema-board{
 </article>
 
 </div></div></section><section class="experiment-library" id="all-experiments"><div class="wrap"><div class="library-shell reveal">
- <div class="library-head"><div><div class="section-kicker">14 / complete source index</div><h2>All 121.<br>Nothing hidden.</h2><p>The full uploaded animation/UI collection is visible here as an organised index. Search by name or filter by branch; featured implementations above are rebuilt for AJAYNXT rather than pasted blindly.</p></div><div class="library-count">121<small>projects</small></div></div>
+ <div class="library-head"><div><div class="section-kicker">14 / complete source index</div><h2>All 121.<br>Nothing hidden.</h2><p>Explore all 121 source-based experiments in compact pages. Filter by branch, watch live previews, and open the interactive demo. Original assets or dependencies that are missing are clearly identified.</p></div><div class="library-count">121<small>projects</small></div></div>
  <div class="library-tools">
  <input class="library-search" id="library-search" type="search" placeholder="Search 121 projects…" aria-label="Search project library">
  <button class="library-filter is-active" type="button" data-library-filter="all">All</button>
@@ -532,9 +533,9 @@ html[data-crazy-theme="light"] .cinema-board{
  <button class="library-filter" type="button" data-library-filter="games">Games</button>
  <button class="library-filter" type="button" data-library-filter="stories">Stories</button>
  <button class="library-filter" type="button" data-library-filter="experiments">Experiments</button>
- <span class="library-meta" id="library-meta">121 / 121 visible</span>
+ <span class="library-meta" id="library-meta">121 projects</span>
  </div>
- <div class="library-grid" id="experiment-grid" aria-live="polite"></div><div class="library-empty" id="library-empty">No matching project in this branch.</div>
+ <div class="library-grid" id="experiment-grid" aria-live="polite"></div><nav class="library-pagination" id="library-pagination" aria-label="Experiment pages"></nav><div class="library-empty" id="library-empty">No matching project in this branch.</div>
  </div></div></section><section class="cinema-line" id="cinema"><div class="wrap">
 <div class="head reveal"><div><div class="section-kicker">13 / cinema website line</div><h2 class="big-title">Camera language.<br>Built for the web.</h2></div><p>Three reusable interaction systems inspired by real photography/cinema UX patterns, rebuilt as AJAYNXT components. Switch the entire line between black and light mode.</p></div>
 <div class="cinema-toolbar reveal"><div><strong style="font-size:13px">EXPLORE CRAZY DESIGN / CINEMA LINE</strong><div class="muted" style="font-size:11px;margin-top:4px">Retro camera · filmstrip navigation · expanding portfolio wall</div><span class="crazy-live-name" id="crazy-live-name">PORTRA BLOOM / 400</span></div><div class="cinema-theme" role="group" aria-label="Cinema line theme"><button type="button" data-cinema-theme="dark" aria-pressed="true">BLACK</button><button type="button" data-cinema-theme="light" aria-pressed="false">LIGHT</button></div></div>
@@ -639,6 +640,7 @@ const accRoot=document.getElementById("cinema-accordion");if(accRoot&&"Intersect
 document.addEventListener("visibilitychange",()=>{retroRestart();accLoop()});
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll,{passive:true});onScroll();
 
+function initCameraLab(){
 const camFab=document.getElementById("camera-fab"),camModal=document.getElementById("camera-modal"),camClose=document.getElementById("camera-close"),camStage=document.getElementById("camera-stage"),camView=document.getElementById("camera-view"),camImg=document.getElementById("camera-main-img"),editImg=document.getElementById("edit-main-img"),flash=document.getElementById("camera-flash"),grade=document.getElementById("grade-toggle"),capture=document.getElementById("capture-btn");
 camFab?.addEventListener("click",()=>{if(typeof camModal?.showModal==="function")camModal.showModal();else camModal?.setAttribute("open","")});
 camClose?.addEventListener("click",()=>camModal?.close?.());
@@ -648,6 +650,8 @@ document.querySelectorAll(".film-thumb").forEach(btn=>btn.addEventListener("clic
 grade?.addEventListener("click",()=>{camView?.classList.toggle("is-grade");grade.textContent=camView?.classList.contains("is-grade")?"GRADE ON":"COLOR GRADE"});
 capture?.addEventListener("click",()=>{flash?.classList.remove("fire");void flash?.offsetWidth;flash?.classList.add("fire");capture.textContent="✓ CAPTURED";setTimeout(()=>capture.textContent="● CAPTURE",900)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&camModal?.open)camModal.close()});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initCameraLab,{once:true});else initCameraLab();
 })();
 </script>
 <button class="camera-fab" id="camera-fab" type="button"><span class="rec-dot"></span><span>Camera / Edit Lab</span></button>
@@ -718,10 +722,11 @@ if(!reduce)setInterval(()=>{if(!document.hidden)pick()},5200);
 })();
 </script>
 <script>
-(()=>{const root=document.documentElement,btn=document.getElementById("crazy-theme-toggle");const saved=localStorage.getItem("crazy_theme")||"dark";const apply=t=>{root.dataset.crazyTheme=t;if(btn)btn.textContent=t==="dark"?"LIGHT":"BLACK";document.querySelector('meta[name="theme-color"]')?.setAttribute("content",t==="dark"?"#08090d":"#f1eee7")};apply(saved);btn?.addEventListener("click",()=>{const t=root.dataset.crazyTheme==="dark"?"light":"dark";localStorage.setItem("crazy_theme",t);apply(t)})})();
+(()=>{const root=document.documentElement,btn=document.getElementById("crazy-theme-toggle");let saved="dark";try{saved=localStorage.getItem("crazy_theme")||"dark"}catch{};const apply=t=>{root.dataset.crazyTheme=t;if(btn)btn.textContent=t==="dark"?"LIGHT":"BLACK";document.querySelector('meta[name="theme-color"]')?.setAttribute("content",t==="dark"?"#08090d":"#f1eee7")};apply(saved);btn?.addEventListener("click",()=>{const t=root.dataset.crazyTheme==="dark"?"light":"dark";try{localStorage.setItem("crazy_theme",t)}catch{};apply(t)})})();
 </script><script src="/code-vault.js" defer></script>
 <script src="/lab-map.js" defer></script>
 <script src="/brand-system.js" defer></script>
 <script src="/mobile-polish.js" defer></script>
+<script src="/audit-polish.js" defer></script>
 </body>
 </html>

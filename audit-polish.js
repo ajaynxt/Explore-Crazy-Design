@@ -1,0 +1,10 @@
+(()=>{"use strict";
+const motionQuery=matchMedia("(prefers-reduced-motion: reduce)");
+if(!("IntersectionObserver" in window))return;
+const blocks=document.querySelectorAll(".hero-card,.panel,.card3,.mix-card,.world,.vault-card,.cinema-card,.poster-canvas,.marquee,.browser-scene,.device-scene");
+const observer=new IntersectionObserver(entries=>{for(const e of entries)e.target.classList.toggle("aj-offscreen",!e.isIntersecting)},{rootMargin:"120px 0px"});
+blocks.forEach(b=>observer.observe(b));
+const st=document.createElement("style");st.textContent=".aj-offscreen,.aj-offscreen *,.aj-offscreen:before,.aj-offscreen:after,.aj-offscreen *:before,.aj-offscreen *:after{animation-play-state:paused!important}html.aj-background-tab *,html.aj-background-tab *:before,html.aj-background-tab *:after{animation-play-state:paused!important}";document.head.append(st);
+document.addEventListener("visibilitychange",()=>document.documentElement.classList.toggle("aj-background-tab",document.hidden));
+if(motionQuery.matches)document.documentElement.classList.add("aj-reduced-motion");
+})();
