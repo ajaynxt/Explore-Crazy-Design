@@ -290,6 +290,99 @@ html[data-crazy-theme="light"] .o1{background:#ff5e3a25}
 html[data-crazy-theme="light"] .o2{background:#8b7cff25}
 html[data-crazy-theme="light"] .o3{background:#4f7cff1f}
 @media(max-width:680px){.top nav .featured-ui{display:none}.crazy-theme-toggle{padding:9px 11px}}
+
+/* Colourful evolving Crazy Lab — less black, more film colour */
+:root{--crazy-a:#ff6b5f;--crazy-b:#7b61ff;--crazy-c:#42d7c6;--crazy-d:#ffd36a;--crazy-soft:rgba(123,97,255,.18)}
+body{
+  background:
+    radial-gradient(circle at 12% 12%,color-mix(in srgb,var(--crazy-a) 34%,transparent),transparent 32%),
+    radial-gradient(circle at 88% 24%,color-mix(in srgb,var(--crazy-b) 30%,transparent),transparent 31%),
+    radial-gradient(circle at 55% 86%,color-mix(in srgb,var(--crazy-c) 24%,transparent),transparent 36%),
+    linear-gradient(135deg,#17131d 0%,#15202b 48%,#201827 100%)!important;
+  transition:background 1.5s ease,color 1s ease
+}
+.top{background:linear-gradient(90deg,rgba(26,18,31,.66),rgba(18,31,39,.6))!important}
+.hero-card,.panel,.browser-scene,.device-scene,.dash-main,.dash-side,.card3,.mix-card,.world,.topo-shell{
+  background:
+    radial-gradient(circle at 82% 18%,color-mix(in srgb,var(--crazy-b) 24%,transparent),transparent 34%),
+    linear-gradient(145deg,color-mix(in srgb,var(--crazy-a) 10%,#20202a),color-mix(in srgb,var(--crazy-c) 8%,#111923))!important
+}
+.hero-card:before{background:radial-gradient(circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--crazy-d) 34%,transparent),transparent 37%)!important}
+.marquee{background:linear-gradient(90deg,color-mix(in srgb,var(--crazy-a) 18%,#22202a),color-mix(in srgb,var(--crazy-b) 20%,#1d2330),color-mix(in srgb,var(--crazy-c) 16%,#1d2528))!important}
+.poster-canvas{background:linear-gradient(135deg,color-mix(in srgb,var(--crazy-a) 42%,#24202b),color-mix(in srgb,var(--crazy-b) 44%,#1d2431),color-mix(in srgb,var(--crazy-c) 38%,#1d2d2b))!important}
+.cinema-board{
+  --cbg:color-mix(in srgb,var(--crazy-b) 13%,#25242a);
+  --cpanel:color-mix(in srgb,var(--crazy-a) 9%,#2d2a30);
+  --cink:#fffaf3;--cmuted:#d3c8c2;--cline:rgba(255,255,255,.22);--cgold:var(--crazy-d);
+  background:
+    radial-gradient(circle at 8% 12%,color-mix(in srgb,var(--crazy-a) 32%,transparent),transparent 29%),
+    radial-gradient(circle at 92% 72%,color-mix(in srgb,var(--crazy-c) 28%,transparent),transparent 30%),
+    linear-gradient(135deg,color-mix(in srgb,var(--crazy-b) 18%,#28262c),color-mix(in srgb,var(--crazy-a) 11%,#252b31))!important;
+  box-shadow:0 30px 100px color-mix(in srgb,var(--crazy-b) 18%,transparent)
+}
+.cinema-card{
+  background:
+    linear-gradient(145deg,color-mix(in srgb,var(--crazy-a) 12%,var(--cpanel)),color-mix(in srgb,var(--crazy-c) 8%,var(--cpanel)))!important
+}
+.retro-screen{
+  border-color:color-mix(in srgb,var(--crazy-d) 28%,#3c3230)!important;
+  background:#171514!important;
+  box-shadow:inset 0 0 0 1px #ffffff24,0 22px 45px #3b1f1e2b!important
+}
+.retro-screen:before,.retro-screen:after{
+  content:"";position:absolute;z-index:7;left:0;right:0;height:15px;pointer-events:none;
+  background:
+    radial-gradient(ellipse at center,#171514 0 46%,transparent 49%) 0 0/24px 12px repeat-x,
+    linear-gradient(90deg,var(--crazy-d),color-mix(in srgb,var(--crazy-a) 70%,var(--crazy-d)),var(--crazy-d))
+}
+.retro-screen:before{top:0}.retro-screen:after{bottom:0;transform:rotate(180deg)}
+.retro-slide.is-on img{animation:filmGate .55s steps(3,end)}
+@keyframes filmGate{0%{transform:translate3d(-1px,1px,0) scale(1.015)}35%{transform:translate3d(2px,-1px,0) scale(1.012)}70%{transform:translate3d(-1px,0,0) scale(1.008)}100%{transform:none}}
+.retro-glass:after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 35%,color-mix(in srgb,var(--crazy-a) 35%,transparent) 46%,color-mix(in srgb,var(--crazy-d) 28%,transparent) 53%,transparent 66%);transform:translateX(-90%);animation:filmLeak 9s ease-in-out infinite}
+@keyframes filmLeak{0%,62%,100%{transform:translateX(-90%);opacity:0}68%{opacity:.72}78%{transform:translateX(80%);opacity:.25}}
+.film-rail{
+  position:relative;
+  border-block:20px solid #4b3425!important;
+  background:linear-gradient(90deg,#6a4730,#bd8248,#6c4632)!important;
+  padding:8px 10px!important;
+  box-shadow:inset 0 2px #e5b57266,inset 0 -2px #24150e88
+}
+.film-rail:before,.film-rail:after{
+  content:"";position:absolute;left:0;right:0;height:11px;z-index:8;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 7px,#f3d3a1 7px 18px,transparent 18px 26px)
+}
+.film-rail:before{top:-16px}.film-rail:after{bottom:-16px}
+.film-frame{background:#35271e!important;border:2px solid #8c633f;box-shadow:0 0 0 1px #f0c99033}
+.film-frame img{filter:saturate(1.02) sepia(.08) contrast(1.03)!important}
+.film-frame.is-hot{box-shadow:0 14px 35px color-mix(in srgb,var(--crazy-a) 35%,transparent),0 0 0 2px var(--crazy-d)}
+.film-badge{background:linear-gradient(90deg,color-mix(in srgb,var(--crazy-a) 88%,#000),color-mix(in srgb,var(--crazy-b) 78%,#000))!important}
+.acc-item{border-color:color-mix(in srgb,var(--crazy-d) 35%,var(--cline))!important}
+.acc-item.is-active{box-shadow:0 20px 50px color-mix(in srgb,var(--crazy-b) 24%,transparent)}
+.crazy-live-name{
+  display:inline-flex;align-items:center;gap:8px;margin-top:9px;padding:7px 10px;border-radius:999px;
+  background:linear-gradient(90deg,var(--crazy-a),var(--crazy-b),var(--crazy-c));color:#fff;
+  font:900 10px ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;
+  box-shadow:0 8px 22px color-mix(in srgb,var(--crazy-b) 25%,transparent);
+  transition:background 1s ease,transform .35s var(--ease)
+}
+.crazy-live-name:before{content:"●";color:var(--crazy-d);text-shadow:0 0 10px currentColor}
+.crazy-live-name.is-changing{transform:translateY(-3px) scale(1.025)}
+.section-kicker,.eyebrow{color:var(--crazy-d)!important}
+.chart path{stroke:var(--crazy-c)!important}
+.cta-box{background:linear-gradient(135deg,color-mix(in srgb,var(--crazy-a) 28%,transparent),color-mix(in srgb,var(--crazy-b) 26%,transparent),color-mix(in srgb,var(--crazy-c) 22%,transparent))!important}
+html[data-crazy-theme="light"] body{
+  background:
+    radial-gradient(circle at 14% 10%,color-mix(in srgb,var(--crazy-a) 18%,transparent),transparent 33%),
+    radial-gradient(circle at 86% 24%,color-mix(in srgb,var(--crazy-b) 16%,transparent),transparent 30%),
+    radial-gradient(circle at 52% 88%,color-mix(in srgb,var(--crazy-c) 15%,transparent),transparent 38%),
+    linear-gradient(135deg,#fff7ed,#f3f0ff 48%,#eefcf8)!important
+}
+html[data-crazy-theme="light"] .cinema-board{
+  --cbg:#fff8ef;--cpanel:#fffdf8;--cink:#28231f;--cmuted:#776b62;--cline:#d9c9b9;
+  background:linear-gradient(135deg,#fff1dc,#f1e9ff 54%,#eafbf6)!important
+}
+@media(prefers-reduced-motion:reduce){.retro-glass:after,.retro-slide.is-on img{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -344,7 +437,7 @@ html[data-crazy-theme="light"] .o3{background:#4f7cff1f}
 <article class="world software-world reveal"><span class="world-label">Software / SaaS</span><div class="code-window"><div class="code-top"><i></i><i></i><i></i></div><div class="code-lines"><span>const product = buildExperience();</span><span>analytics.track('growth');</span><span>interface.mount({ motion: true });</span><span>deploy({ region: 'global' });</span><span>return scale(product);</span></div></div><div class="data-stream"></div><div class="software-chip a">API</div><div class="software-chip b">AI</div><div class="software-chip c">SaaS</div><h3>Software that moves.</h3><p>Code, data, AI and product UI presented as a living system.</p></article>
 </div></div></section><section class="cinema-line"><div class="wrap">
 <div class="head reveal"><div><div class="section-kicker">13 / cinema website line</div><h2 class="big-title">Camera language.<br>Built for the web.</h2></div><p>Three reusable interaction systems inspired by real photography/cinema UX patterns, rebuilt as AJAYNXT components. Switch the entire line between black and light mode.</p></div>
-<div class="cinema-toolbar reveal"><div><strong style="font-size:13px">EXPLORE CRAZY DESIGN / CINEMA LINE</strong><div class="muted" style="font-size:11px;margin-top:4px">Retro camera · filmstrip navigation · expanding portfolio wall</div></div><div class="cinema-theme" role="group" aria-label="Cinema line theme"><button type="button" data-cinema-theme="dark" aria-pressed="true">BLACK</button><button type="button" data-cinema-theme="light" aria-pressed="false">LIGHT</button></div></div>
+<div class="cinema-toolbar reveal"><div><strong style="font-size:13px">EXPLORE CRAZY DESIGN / CINEMA LINE</strong><div class="muted" style="font-size:11px;margin-top:4px">Retro camera · filmstrip navigation · expanding portfolio wall</div><span class="crazy-live-name" id="crazy-live-name">PORTRA BLOOM / 400</span></div><div class="cinema-theme" role="group" aria-label="Cinema line theme"><button type="button" data-cinema-theme="dark" aria-pressed="true">BLACK</button><button type="button" data-cinema-theme="light" aria-pressed="false">LIGHT</button></div></div>
 <div class="cinema-board reveal" id="cinema-board" data-theme="dark"><div class="cinema-grid">
 <article class="cinema-card"><span class="cinema-card-label">01 / retro camera HUD</span><div class="retro-camera"><div class="retro-screen" tabindex="0" id="retro-screen">
 <div class="retro-slide is-on" data-cat="BRAND FILM" data-title="Cinematic campaign"><img src="https://ajaynxt.com/assets/social-media/DgSed80h3cT.webp" alt=""></div>
@@ -486,6 +579,42 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&camModal?.open)camM
     </div>
   </div>
 </dialog>
+
+<script id="crazy-random-colour-engine">
+(()=>{"use strict";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const palettes=[
+["#ff6b5f","#7b61ff","#42d7c6","#ffd36a"],
+["#ff4f81","#5b8cff","#64e8a5","#ffe06b"],
+["#ff8a48","#a65cff","#35cfe3","#f7d154"],
+["#ef5da8","#6d5dfc","#2ed7a6","#ffca62"],
+["#ff5e3a","#3f8cff","#b264ff","#63e6be"],
+["#f26b5e","#5c6cff","#18c7c8","#ffcf5c"],
+["#ff7676","#7868e6","#4dd6a8","#ffd166"]
+];
+const names=[
+"PORTRA BLOOM / 400","ROYAL MOTION / 35MM","SUNSET CUT / TAKE 07","NEON FRAME / 24FPS",
+"CINEMA 400 / ROLL 12","GOLDEN HOUR / FRAME 36","VELVET REEL / TAKE 03","ELECTRIC PORTRA / 500T",
+"CHROME LOVE / ROLL 08","MONSOON FILM / TAKE 11","EMBER FRAME / 50MM","IRIS DREAM / 35MM"
+];
+const filmBadges=["PORTRA 400","VISION 500T","EKTAR 100","GOLD 200","CINEMA 250D","FRAME 35","ROLL 12","TAKE 07"];
+const accNames=["Color in motion.","Film grain stories.","Frames with rhythm.","Light leaks alive.","Editorial cinema.","Analog meets web.","Reel-world interface."];
+const root=document.documentElement,live=document.getElementById("crazy-live-name"),retroTitle=document.getElementById("retro-title");
+let last=-1,nameIndex=0;
+function pick(){
+ let n=Math.floor(Math.random()*palettes.length);if(n===last)n=(n+1)%palettes.length;last=n;
+ const p=palettes[n];root.style.setProperty("--crazy-a",p[0]);root.style.setProperty("--crazy-b",p[1]);root.style.setProperty("--crazy-c",p[2]);root.style.setProperty("--crazy-d",p[3]);
+ nameIndex=(nameIndex+1+Math.floor(Math.random()*3))%names.length;
+ if(live){live.classList.add("is-changing");setTimeout(()=>{live.textContent=names[nameIndex];live.classList.remove("is-changing")},180)}
+ if(retroTitle)retroTitle.textContent=names[(nameIndex+2)%names.length];
+ document.querySelectorAll(".film-badge").forEach((el,i)=>el.textContent=filmBadges[(nameIndex+i)%filmBadges.length]);
+ document.querySelectorAll("#cinema-accordion .acc-copy h3").forEach((el,i)=>el.textContent=accNames[(nameIndex+i)%accNames.length]);
+ document.querySelectorAll(".film-label b").forEach((el,i)=>el.textContent=names[(nameIndex+i*2)%names.length].split(" / ")[0]);
+}
+pick();
+if(!reduce)setInterval(pick,5200);
+})();
+</script>
 <script>
 (()=>{const root=document.documentElement,btn=document.getElementById("crazy-theme-toggle");const saved=localStorage.getItem("crazy_theme")||"dark";const apply=t=>{root.dataset.crazyTheme=t;if(btn)btn.textContent=t==="dark"?"LIGHT":"BLACK";document.querySelector('meta[name="theme-color"]')?.setAttribute("content",t==="dark"?"#08090d":"#f1eee7")};apply(saved);btn?.addEventListener("click",()=>{const t=root.dataset.crazyTheme==="dark"?"light":"dark";localStorage.setItem("crazy_theme",t);apply(t)})})();
 </script></body>
