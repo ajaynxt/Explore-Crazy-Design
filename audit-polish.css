@@ -40,3 +40,18 @@
 }
 @media(prefers-reduced-motion:reduce){.project-tile.filter-enter,.project-preview:before{animation:none!important}}
 html[data-crazy-theme="light"] .p1 .typewall b{color:white!important}html[data-crazy-theme="light"] .p1 .typewall b:nth-child(2){color:transparent!important;-webkit-text-stroke-color:#fff}
+
+/* Continuous dual-lane library — no pagination, bounded live preview load */
+#experiment-grid.library-grid{display:flex!important;flex-direction:column;gap:14px;padding:12px 0!important;overflow:hidden;max-width:100%;background:transparent}
+.aj-loop-row{width:100%;overflow:hidden;touch-action:pan-y;min-width:0;padding:2px 0}
+.aj-loop-track{display:flex;gap:12px;width:max-content;align-items:stretch;will-change:transform}
+.aj-loop-track>.project-tile{flex:0 0 clamp(216px,23vw,296px);width:clamp(216px,23vw,296px);max-width:none!important;min-height:0!important;margin:0;transform:none!important;border-radius:17px;box-shadow:none}
+.aj-loop-track .project-preview{aspect-ratio:16/9;height:auto;max-height:167px;min-height:0}
+.aj-loop-track .project-info{min-height:71px;padding:9px 11px!important;align-content:start}.aj-loop-track .project-info h3{font-size:14px;line-height:1.2;margin:4px 0 0!important}
+.aj-loop-track .project-cat{max-width:80px}.aj-loop-track .project-info>div{min-width:0}
+.aj-loop-art{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 34% 32%,color-mix(in srgb,var(--cat) 35%,#182338),transparent 60%),linear-gradient(135deg,#111d2e,#242039);overflow:hidden;color:var(--cat)}
+.aj-loop-art b{font-size:66px;font-weight:500;opacity:.9;text-shadow:0 0 25px currentColor;line-height:1}
+.aj-loop-art i{position:absolute;width:38%;aspect-ratio:1;border:1px solid currentColor;border-radius:35%;opacity:.35;transform:rotate(22deg)}.aj-loop-art i:nth-child(2){width:55%;border-radius:50%;opacity:.24;transform:rotate(-22deg)}.aj-loop-art i:nth-child(3){width:76%;border-radius:24%;opacity:.13;transform:rotate(32deg)}
+.project-preview.is-loaded .aj-loop-art{visibility:hidden}.aj-loop-track .project-live-tag{padding:6px 8px}.aj-loop-track .project-open{padding:9px 10px}
+@media(max-width:760px){.aj-loop-track>.project-tile{flex-basis:226px;width:226px}.aj-loop-track .project-preview{max-height:128px}.aj-loop-track .project-info{min-height:65px}.aj-loop-track .project-info h3{font-size:13px}.aj-loop-track .project-cat{font-size:7px}#experiment-grid.library-grid{gap:10px;padding:8px 0!important}}
+@media(prefers-reduced-motion:reduce){.aj-loop-row{overflow-x:auto}.aj-loop-track{transform:none!important;will-change:auto}}

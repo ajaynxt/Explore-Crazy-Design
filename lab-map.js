@@ -136,87 +136,82 @@ const labels={all:"All 121","3d":"3D / Depth",particles:"Particles",ui:"UI / Int
 const assetRoot=new URL(".",document.currentScript.src);
 const projects=titles.map((title,i)=>{const id=i+1,slug=String(id).padStart(3,"0")+"-"+slugify(title);return{id,title,slug,category:category(title),path:new URL("demos/"+slug+"/",assetRoot).href,poster:new URL("previews/"+slug+".jpg",assetRoot).href}});
 const counts=projects.reduce((a,p)=>(a[p.category]=(a[p.category]||0)+1,a),{});
+
 const grid=document.getElementById("experiment-grid"),meta=document.getElementById("library-meta"),search=document.getElementById("library-search"),empty=document.getElementById("library-empty");
-let active="all",page=0;const pageSize=12;let allMatches=[];const pagination=document.getElementById("library-pagination");
-
-if(grid){
- grid.innerHTML=projects.map(p=>`<article class="project-tile" data-id="${p.id}" data-cat="${p.category}" data-title="${p.title.toLowerCase()}">
-   <div class="project-preview">
-     <div class="project-live-mount" data-src="${p.path}" data-title="${p.title}" aria-hidden="true"><img class="project-poster" src="${p.poster}" alt="" loading="lazy" decoding="async"><span class="project-preview-wait"><b>${p.title}</b><small>Animated source preview</small></span></div>
-     <span class="project-live-tag"><i></i> LIVE / ${String(p.id).padStart(3,"0")}</span>
-     <button class="project-open" type="button" data-open-demo="${p.id}">OPEN DEMO ↗</button>
-   </div>
-   <div class="project-info">
-     <div><small>AJAYNXT / CRAZY LAB</small><h3>${p.title}</h3></div>
-     <span class="project-cat">${labels[p.category]}</span>
-   </div>
- </article>`).join("");
+if(!grid)return;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)"),mobile=matchMedia("(max-width:760px)");
+let active="all",rows=[],visible=false,raf=0,last=0,modalOpen=false,refresh=0;
+const mounted=new Map(),missing=new Set();
+const icons={"3d":"◇",particles:"✳",ui:"▤",cursor:"↗",gallery:"▧",games:"✚",stories:"♡",experiments:"✦"};
+const make=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;return e};
+function card(p){
+ const el=make("article","project-tile");el.dataset.id=p.id;el.dataset.cat=p.category;
+ const view=make("div","project-preview"),host=make("div","project-live-mount");host.dataset.src=p.path;host.dataset.title=p.title;
+ const art=make("div","aj-loop-art");art.setAttribute("aria-hidden","true");art.innerHTML='<i></i><i></i><i></i><b>'+icons[p.category]+'</b>';host.append(art);
+ const tag=make("span","project-live-tag");tag.innerHTML="<i></i> "+String(p.id).padStart(3,"0");view.append(host,tag);
+ const button=make("button","project-open");button.type="button";button.dataset.openDemo=p.id;button.textContent="OPEN DEMO ↗";button.setAttribute("aria-label","Open "+p.title);view.append(button);
+ const info=make("div","project-info"),label=make("div");const small=make("small");small.textContent="AJAYNXT / CRAZY LAB";const title=make("h3");title.textContent=p.title;label.append(small,title);const cat=make("span","project-cat");cat.textContent=labels[p.category];info.append(label,cat);
+ if(missing.has(p.id)){const n=make("small","project-source-note");n.textContent="Some original assets unavailable";info.append(n)}
+ el.append(view,info);return el;
 }
-
-const filterButtons=[...document.querySelectorAll("[data-library-filter]")];
-if(filterButtons.length){
- const wrap=document.createElement("div");wrap.className="library-tabs";wrap.setAttribute("role","tablist");wrap.setAttribute("aria-label","Animation categories");
- filterButtons[0].before(wrap);
- filterButtons.forEach(btn=>{btn.setAttribute("role","tab");btn.setAttribute("aria-selected",btn.classList.contains("is-active")?"true":"false");wrap.append(btn)});
+function detach(host){const frame=mounted.get(host);if(frame){frame.remove();mounted.delete(host)}host.closest(".project-preview")?.classList.remove("is-loaded")}
+function attach(host){if(mounted.has(host))return;const frame=make("iframe");frame.title=host.dataset.title+" preview";frame.tabIndex=-1;frame.setAttribute("aria-hidden","true");frame.setAttribute("sandbox","allow-scripts");frame.setAttribute("referrerpolicy","no-referrer");frame.addEventListener("load",()=>{if(frame.isConnected)host.closest(".project-preview")?.classList.add("is-loaded")},{once:true});frame.src=host.dataset.src;mounted.set(host,frame);host.append(frame)}
+function clearFrames(){for(const host of mounted.keys())detach(host)}
+function updateFrames(){
+ if(!visible||document.hidden||modalOpen){clearFrames();return}
+ const wanted=[];
+ for(const row of rows){const clip=row.clip.getBoundingClientRect();if(clip.bottom<0||clip.top>innerHeight)continue;const mid=(clip.left+clip.right)/2;
+  const candidates=[...row.track.children].map(el=>({el,r:el.getBoundingClientRect()})).filter(({r})=>Math.min(r.right,clip.right)-Math.max(r.left,clip.left)>r.width*.65).sort((a,b)=>Math.abs((a.r.left+a.r.right)/2-mid)-Math.abs((b.r.left+b.r.right)/2-mid));
+  wanted.push(...candidates.slice(0,mobile.matches?1:2).map(({el})=>el.querySelector(".project-live-mount")));
+ }
+ const keep=new Set(wanted);for(const host of mounted.keys())if(!keep.has(host))detach(host);for(const host of wanted)attach(host);
 }
-
-/* Bound live preview workload; all 121 remain searchable and openable. */
-let previewObserver,queued=0;
-const nearby=new Set(),mounted=new Set();
-const budget=()=>matchMedia("(max-width:760px)").matches?3:6;
-function unloadFrame(host){if(!host)return;host.querySelector("iframe")?.remove();mounted.delete(host);host.closest(".project-preview")?.classList.remove("is-loaded")}
-function loadFrame(host){if(!host||mounted.has(host)||host.closest(".project-tile")?.hidden)return;const frame=document.createElement("iframe");frame.title=host.dataset.title+" animated preview";frame.tabIndex=-1;frame.setAttribute("aria-hidden","true");frame.setAttribute("sandbox","allow-scripts");frame.setAttribute("referrerpolicy","no-referrer");frame.addEventListener("load",()=>{if(frame.isConnected)host.closest(".project-preview")?.classList.add("is-loaded")},{once:true});frame.src=host.dataset.src;host.append(frame);mounted.add(host)}
-function syncPreviews(){queued=0;const middle=innerHeight/2;const eligible=[...nearby].filter(el=>!el.closest(".project-tile")?.hidden&&!document.hidden&&!document.getElementById("demo-modal")?.open).map(el=>{const r=el.getBoundingClientRect();return{el,rank:Math.abs((r.top+r.bottom)/2-middle)}}).sort((a,b)=>a.rank-b.rank).slice(0,budget()).map(x=>x.el);const keep=new Set(eligible);for(const el of mounted)if(!keep.has(el))unloadFrame(el);for(const el of eligible)loadFrame(el)}
-function queuePreviews(){if(!queued)queued=requestAnimationFrame(syncPreviews)}
-if("IntersectionObserver"in window){previewObserver=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)nearby.add(e.target);else nearby.delete(e.target)}queuePreviews()},{rootMargin:"80px 0px",threshold:0});}
-else{function scan(){nearby.clear();document.querySelectorAll(".project-live-mount").forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>=0&&r.top<=innerHeight&&!el.closest(".project-tile")?.hidden)nearby.add(el)});queuePreviews()}addEventListener("scroll",scan,{passive:true});scan()}
-addEventListener("resize",queuePreviews,{passive:true});document.addEventListener("visibilitychange",queuePreviews);
-function animateVisible(){const els=[...document.querySelectorAll(".project-tile:not([hidden])")];for(const el of els)el.classList.remove("filter-enter");requestAnimationFrame(()=>{els.slice(0,8).forEach((el,i)=>{el.style.animationDelay=i*25+"ms";el.classList.add("filter-enter")})})}
-const tiles=[...document.querySelectorAll(".project-tile")];
-grid?.querySelectorAll(".project-poster").forEach(img=>{img.addEventListener("error",()=>img.hidden=true,{once:true})});
-function render(reset=false){
- if(reset)page=0;
- const q=(search?.value||"").trim().toLowerCase();
- allMatches=tiles.filter(el=>(active==="all"||el.dataset.cat===active)&&(!q||el.dataset.title.includes(q)));
- const pages=Math.max(1,Math.ceil(allMatches.length/pageSize));page=Math.max(0,Math.min(page,pages-1));
- const shown=new Set(allMatches.slice(page*pageSize,(page+1)*pageSize));
- for(const el of tiles){const show=shown.has(el),host=el.querySelector(".project-live-mount");el.hidden=!show;if(show){previewObserver?.observe(host);if(!previewObserver)nearby.add(host)}else{previewObserver?.unobserve(host);nearby.delete(host);unloadFrame(host)}}
- if(meta)meta.textContent=allMatches.length?String(page*pageSize+1)+"–"+Math.min((page+1)*pageSize,allMatches.length)+" of "+allMatches.length+" / 121 projects":"0 / 121 projects";
- empty?.classList.toggle("is-on",allMatches.length===0);
- if(pagination){pagination.hidden=allMatches.length<=pageSize;pagination.innerHTML='<button type="button" data-page-step="-1" '+(page===0?'disabled':'')+'>← Previous</button><span>Page '+(page+1)+' / '+pages+'</span><button type="button" data-page-step="1" '+(page>=pages-1?'disabled':'')+'>Next →</button>'}
- queuePreviews();animateVisible();
+function rowFor(list,idx){
+ const clip=make("div","aj-loop-row"),track=make("div","aj-loop-track");clip.setAttribute("aria-label",idx===0?"Slow moving experiments":"Faster moving experiments");
+ list.forEach(p=>track.append(card(p)));clip.append(track);grid.append(clip);
+ const row={clip,track,x:0,speed:idx===0?19:36,hover:false,drag:false,startX:0,startOffset:0};
+ clip.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")row.hover=true});
+ clip.addEventListener("pointerleave",()=>row.hover=false);
+ clip.addEventListener("focusin",()=>row.hover=true);clip.addEventListener("focusout",e=>{if(!clip.contains(e.relatedTarget))row.hover=false});
+ clip.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||e.target.closest("button"))return;row.drag=true;row.startX=e.clientX;row.startOffset=row.x});
+ clip.addEventListener("pointermove",e=>{if(!row.drag)return;row.x=Math.max(0,row.startOffset+row.startX-e.clientX);advance(row,0)});
+ const release=()=>row.drag=false;clip.addEventListener("pointerup",release);clip.addEventListener("pointercancel",release);
+ return row;
 }
-pagination?.addEventListener("click",e=>{const b=e.target.closest("[data-page-step]");if(!b||b.disabled)return;page+=Number(b.dataset.pageStep);render();document.getElementById("all-experiments")?.scrollIntoView({block:"start",behavior:"auto"})});
-filterButtons.forEach(btn=>btn.addEventListener("click",()=>{
- active=btn.dataset.libraryFilter;
- filterButtons.forEach(x=>{const on=x===btn;x.classList.toggle("is-active",on);x.setAttribute("aria-selected",on?"true":"false")});
- render(true);
-}));
-search?.addEventListener("input",()=>render(true));
-
-document.querySelectorAll(".lab-branch[data-lab-filter]").forEach(btn=>btn.addEventListener("click",()=>{
- active=btn.dataset.labFilter;
- const target=document.querySelector('[data-library-filter="'+active+'"]');target?.click();
- document.getElementById("all-experiments")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
-}));
-document.querySelectorAll("[data-branch-count]").forEach(el=>{const k=el.dataset.branchCount;el.textContent=(counts[k]||0)+" live demos"});
-
-/* full demo modal */
-const modal=document.createElement("dialog");modal.className="demo-modal";modal.id="demo-modal";
-modal.innerHTML=`<div class="demo-modal-shell"><div class="demo-modal-top"><div><small>AJAYNXT / CRAZY LAB</small><b id="demo-modal-title">LIVE DEMO</b></div><div class="demo-modal-actions"><a id="demo-new-tab" target="_blank" rel="noopener">OPEN NEW TAB ↗</a><button id="demo-modal-close" type="button" aria-label="Close demo">×</button></div></div><div class="demo-modal-stage"><iframe id="demo-modal-frame" sandbox="allow-scripts" title="AJAYNXT animation demo"></iframe></div></div>`;
-document.body.append(modal);
-const modalFrame=modal.querySelector("#demo-modal-frame"),modalTitle=modal.querySelector("#demo-modal-title"),newTab=modal.querySelector("#demo-new-tab");
-function openDemo(id){
- const p=projects.find(x=>x.id===Number(id));if(!p)return;
- modalTitle.textContent=String(p.id).padStart(3,"0")+" / "+p.title;const link=new URL(location.href);link.searchParams.set("demo",String(p.id));link.hash="all-experiments";newTab.href=link.href;modalFrame.src=p.path;
- if(typeof modal.showModal==="function")modal.showModal();else modal.setAttribute("open","");queuePreviews();
+function advance(row,dt){
+ if(reduce.matches||row.track.scrollWidth<=row.clip.clientWidth+1)return;
+ row.x+=dt*row.speed;let first=row.track.firstElementChild;
+ while(first&&row.x>=first.offsetWidth+12){const step=first.offsetWidth+12;detach(first.querySelector(".project-live-mount"));row.track.append(first);row.x-=step;first=row.track.firstElementChild}
+ row.track.style.transform="translate3d("+(-row.x)+"px,0,0)";
 }
-function closeDemo(){if(modal.open&&modal.close)modal.close();else modal.removeAttribute("open");modalFrame.src="about:blank"}
-grid?.addEventListener("click",e=>{const b=e.target.closest("[data-open-demo]");if(b)openDemo(b.dataset.openDemo)});
-modal.querySelector("#demo-modal-close")?.addEventListener("click",closeDemo);
-modal.addEventListener("click",e=>{if(e.target===modal)closeDemo()});
-modal.addEventListener("close",()=>{modalFrame.src="about:blank";queuePreviews()});
+function tick(now){raf=0;if(!visible||document.hidden||modalOpen)return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+ if(!reduce.matches)for(const row of rows)if(!row.hover&&!row.drag)advance(row,dt);
+ if(now-refresh>850){refresh=now;updateFrames()}
+ raf=requestAnimationFrame(tick);
+}
+function run(){cancelAnimationFrame(raf);raf=0;last=0;if(!visible||document.hidden||modalOpen){clearFrames();return}updateFrames();raf=requestAnimationFrame(tick)}
+function render(){
+ clearFrames();grid.replaceChildren();rows=[];
+ const q=(search?.value||"").trim().toLowerCase();const list=projects.filter(p=>(active==="all"||p.category===active)&&(!q||p.title.toLowerCase().includes(q)));
+ if(meta)meta.textContent=list.length+" / 121 projects";
+ empty?.classList.toggle("is-on",!list.length);
+ if(list.length){const groups=list.length<=4?[list]:[list.filter((_,i)=>i%2===0),list.filter((_,i)=>i%2===1)];rows=groups.filter(x=>x.length).map(rowFor)}
+ run();
+}
+const filters=[...document.querySelectorAll("[data-library-filter]")];if(filters.length){const tabs=make("div","library-tabs");tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Animation categories");filters[0].before(tabs);for(const b of filters){tabs.append(b);b.setAttribute("aria-pressed",String(b.dataset.libraryFilter===active));b.addEventListener("click",()=>{active=b.dataset.libraryFilter;for(const x of filters){const on=x===b;x.classList.toggle("is-active",on);x.setAttribute("aria-pressed",String(on))}render()})}}
+search?.addEventListener("input",render);
+document.querySelectorAll("[data-lab-filter]").forEach(b=>b.addEventListener("click",()=>{filters.find(x=>x.dataset.libraryFilter===b.dataset.labFilter)?.click();document.getElementById("all-experiments")?.scrollIntoView({block:"start",behavior:reduce.matches?"auto":"smooth"})}));
+document.querySelectorAll("[data-branch-count]").forEach(el=>el.textContent=(counts[el.dataset.branchCount]||0)+" projects");
+const modal=make("dialog","demo-modal");modal.id="demo-modal";modal.innerHTML='<div class="demo-modal-shell"><div class="demo-modal-top"><div><small>AJAYNXT / CRAZY LAB</small><b id="demo-modal-title"></b></div><div class="demo-modal-actions"><a id="demo-new-tab" target="_blank" rel="noopener">OPEN NEW TAB ↗</a><button type="button" id="demo-modal-close" aria-label="Close demo">×</button></div></div><div class="demo-modal-stage"><iframe id="demo-modal-frame" sandbox="allow-scripts" title="Interactive demo"></iframe></div></div>';document.body.append(modal);
+const mf=modal.querySelector("iframe");
+function openDemo(id){const p=projects.find(x=>x.id===Number(id));if(!p)return;modalOpen=true;run();modal.querySelector("#demo-modal-title").textContent=String(p.id).padStart(3,"0")+" / "+p.title;const url=new URL(location.href);url.searchParams.set("demo",p.id);url.hash="all-experiments";modal.querySelector("#demo-new-tab").href=url.href;mf.src=p.path;if(modal.showModal)modal.showModal();else modal.setAttribute("open","")}
+function finish(){mf.removeAttribute("src");modalOpen=false;run()}
+modal.querySelector("#demo-modal-close").addEventListener("click",()=>{if(modal.close)modal.close();else{modal.removeAttribute("open");finish()}});
+modal.addEventListener("close",finish);modal.addEventListener("click",e=>{if(e.target===modal&&modal.close)modal.close()});
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-open-demo]");if(b)openDemo(b.dataset.openDemo)});
+if("IntersectionObserver"in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;run()},{rootMargin:"60px 0px"}).observe(grid);else visible=true;
+document.addEventListener("visibilitychange",run);reduce.addEventListener?.("change",()=>{render()});addEventListener("resize",()=>{updateFrames()},{passive:true});
 render();
-const requested=Number(new URLSearchParams(location.search).get("demo"));if(requested>=1&&requested<=projects.length)openDemo(requested);
-fetch(new URL("demo-audit.json",assetRoot)).then(r=>r.ok?r.json():null).then(data=>{if(!data)return;for(const item of data.projects||[]){if(!item.missing||!item.missing.length)continue;const tile=grid?.querySelector('[data-id="'+item.id+'"]');if(!tile)continue;const note=document.createElement("small");note.className="project-source-note";note.textContent="Some original assets unavailable";tile.querySelector(".project-info")?.append(note)}}).catch(()=>{});
+fetch(new URL("demo-audit.json",assetRoot)).then(r=>r.ok?r.json():null).then(data=>{if(!data)return;for(const p of data.projects||[])if(p.missing?.length)missing.add(p.id);for(const el of grid.querySelectorAll(".project-tile"))if(missing.has(Number(el.dataset.id))){const n=make("small","project-source-note");n.textContent="Some original assets unavailable";el.querySelector(".project-info")?.append(n)}}).catch(()=>{});
+const requested=Number(new URLSearchParams(location.search).get("demo"));if(requested>0&&requested<=projects.length)openDemo(requested);
 })();
