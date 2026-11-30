@@ -59,3 +59,49 @@ html[data-crazy-theme="light"] .aj-section-signature b{color:#222}
   .aj-section-signature{display:block}
   .aj-section-signature span{display:block;margin-top:6px}
 }
+
+/* Hero brand lockup — AJAYNXT is part of the composition, not a pasted badge */
+.aj-hero-lockup{
+  position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden
+}
+.aj-hero-word{
+  position:absolute;left:5%;top:50%;transform:translateY(-52%);
+  font-size:clamp(72px,8.5vw,150px);font-weight:950;line-height:.78;letter-spacing:-.085em;
+  color:rgba(255,255,255,.075);white-space:nowrap;text-transform:uppercase;
+  text-shadow:0 0 60px color-mix(in srgb,var(--crazy-b) 18%,transparent);
+  animation:ajHeroWord 8s ease-in-out infinite alternate
+}
+.aj-hero-word span{
+  display:block;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18);
+  transform:translateX(11%)
+}
+.aj-hero-mark{
+  position:absolute;left:22px;bottom:20px;display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:999px;background:rgba(10,11,16,.48);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);
+  color:#fff;font:900 9px/1 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase
+}
+.aj-hero-mark img{width:22px;height:22px;object-fit:contain}
+.aj-hero-mark b{font-size:10px}.aj-hero-mark em{font-style:normal;color:#ffffff9c;font-size:8px}
+.aj-hero-tagline{
+  position:absolute;right:18px;top:18px;max-width:170px;text-align:right;
+  font:900 9px/1.35 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:#fff;
+  padding:9px 11px;border:1px solid rgba(255,255,255,.17);border-radius:14px;
+  background:rgba(8,9,13,.38);backdrop-filter:blur(12px)
+}
+.aj-hero-tagline i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--crazy-d);margin-right:6px;box-shadow:0 0 12px currentColor}
+@keyframes ajHeroWord{
+  0%{transform:translateY(-52%) translateX(-1%) scale(.98)}
+  100%{transform:translateY(-52%) translateX(2%) scale(1.035)}
+}
+.hero-card .float-ui{z-index:3}
+.hero-card:before{z-index:2}
+@media(max-width:700px){
+  .aj-hero-word{left:3%;top:46%;font-size:clamp(62px,21vw,92px);letter-spacing:-.09em}
+  .aj-hero-word span{transform:translateX(6%)}
+  .aj-hero-mark{left:10px;bottom:10px;padding:7px 9px;gap:7px}
+  .aj-hero-mark img{width:18px;height:18px}
+  .aj-hero-mark em{display:none}
+  .aj-hero-tagline{right:9px;top:9px;max-width:130px;font-size:7px;padding:7px 8px}
+}
+@media(prefers-reduced-motion:reduce){.aj-hero-word{animation:none!important}}
