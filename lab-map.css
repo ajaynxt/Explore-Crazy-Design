@@ -142,3 +142,6 @@
 .project-tile{content-visibility:auto;contain-intrinsic-size:340px 260px}
 .project-preview iframe{contain:strict}
 @media(max-width:680px){.project-tile{contain-intrinsic-size:360px 300px}}
+
+/* Bounded preview mounting and compact responsive cards */
+.project-live-mount{position:absolute;inset:0;overflow:hidden}.project-preview-wait{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.68);font:800 10px/1.4 ui-monospace,monospace;letter-spacing:.12em}.project-preview.is-loaded .project-preview-wait{visibility:hidden}.project-preview:not(.is-loaded):before{animation:none}.project-live-tag i{animation:none}.project-tile:not(:hover){will-change:auto}.project-info{min-height:76px}.project-preview{aspect-ratio:16/9}.project-tile .aj-brand-corner{display:none}@media(max-width:680px){.project-info{min-height:72px}.project-preview{aspect-ratio:16/10}.project-tile{min-height:0!important}}
