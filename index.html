@@ -385,16 +385,30 @@ html[data-crazy-theme="light"] .cinema-board{
 
 </style>
 <link rel="stylesheet" href="/code-vault.css">
+<link rel="stylesheet" href="/lab-map.css">
 </head>
 <body>
 <div class="noise"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-<header class="top"><a class="brand" href="https://ajaynxt.com/"><img src="https://ajaynxt.com/assets/brand/logo.png" alt=""><span>AJAYNXT / CRAZY LAB</span></a><nav><a class="pill hide-m featured-ui" href="https://ajaynxt.com/showcase.html">UI/UX Showcase</a><a class="pill featured-crazy" href="https://crazy.ajaynxt.com/">Crazy</a><button class="pill crazy-theme-toggle" id="crazy-theme-toggle" type="button" aria-label="Switch black or light mode">LIGHT</button><a class="pill" href="https://ajaynxt.com/">Home</a></nav></header>
+<header class="top"><a class="brand" href="https://ajaynxt.com/"><img src="https://ajaynxt.com/assets/brand/logo.png" alt=""><span>AJAYNXT / CRAZY LAB</span></a><nav><a class="pill hide-m featured-ui" href="https://ajaynxt.com/showcase.html">UI/UX Showcase</a><a class="pill hide-m" href="#lab-map">Lab Map</a><a class="pill hide-m" href="#all-experiments">121 Projects</a><a class="pill featured-crazy" href="https://crazy.ajaynxt.com/">Crazy</a><button class="pill crazy-theme-toggle" id="crazy-theme-toggle" type="button" aria-label="Switch black or light mode">LIGHT</button><a class="pill" href="https://ajaynxt.com/">Home</a></nav></header>
 <main>
 <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Experimental interface / mixed motion</div><h1>EVERYTHING<br><span class="stroke">MOVES.</span><br>NOTHING FEELS SAME.</h1><p>A giant UI/UX motion playground mixing live interfaces, 3D depth, kinetic type, reactive light, scroll choreography, dashboards, devices and cinematic transitions.</p></div><div class="hero-card reveal" id="hero-card"><div class="float-ui f1"><div class="bar"><i></i><i></i><i></i></div><div class="mock"><b></b><span></span><span></span><div class="mock-grid"><em></em><em></em><em></em></div></div></div><div class="float-ui f2"><div class="bar"><i></i><i></i><i></i></div><div class="mock"><b></b><span></span><span></span></div></div><div class="float-ui f3"><div class="mock"><b></b><span></span></div></div></div></div></section>
 
 <div class="marquee"><div class="track"><span>Motion UI</span><span>Live Web Frames</span><span>Kinetic Type</span><span>Spatial UX</span><span>3D Cards</span><span>Reactive Light</span><span>Dashboards</span><span>Scroll Motion</span><span>Motion UI</span><span>Live Web Frames</span><span>Kinetic Type</span><span>Spatial UX</span><span>3D Cards</span><span>Reactive Light</span><span>Dashboards</span><span>Scroll Motion</span></div></div>
-
-<section class="section"><div class="wrap"><div class="head reveal"><div><div class="section-kicker">01 / live interfaces</div><h2 class="big-title">Real UI.<br>Still moving.</h2></div><p>Live AJAYNXT demos embedded directly into the composition instead of static screenshots.</p></div><div class="motion-grid">
+<section class="lab-map" id="lab-map"><div class="wrap"><div class="lab-map-shell reveal">
+ <div class="lab-map-top"><div><div class="section-kicker">AJAYNXT / LAB MAP</div><h2>Choose a branch.<br>Explore the system.</h2></div><p>Featured live experiments stay visual and interactive. The complete 121-project source collection is organised below so nothing gets lost in one giant page.</p></div>
+ <div class="lab-branches">
+ <button class="lab-branch" type="button" data-lab-filter="3d"><small>Branch 01</small><b>3D / DEPTH</b><span data-branch-count="3d">7 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="particles"><small>Branch 02</small><b>PARTICLES / WORLDS</b><span data-branch-count="particles">17 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="ui"><small>Branch 03</small><b>UI / INTERFACES</b><span data-branch-count="ui">28 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="cursor"><small>Branch 04</small><b>CURSOR / INTERACTION</b><span data-branch-count="cursor">10 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="gallery"><small>Branch 05</small><b>GALLERY / MOTION</b><span data-branch-count="gallery">6 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="games"><small>Branch 06</small><b>GAMES / PLAY</b><span data-branch-count="games">6 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="stories"><small>Branch 07</small><b>STORIES / SEASONAL</b><span data-branch-count="stories">28 projects</span></button>
+ <button class="lab-branch" type="button" data-lab-filter="experiments"><small>Branch 08</small><b>EXPERIMENTS</b><span data-branch-count="experiments">19 projects</span></button>
+ </div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="pill" href="#cinema">Film / Camera line ↘</a><a class="pill" href="#scroll-gallery">Live websites ↘</a><a class="pill" href="#code-vault">Featured code worlds ↘</a><a class="pill" href="#all-experiments">Full 121 library ↘</a></div>
+ </div></div></section>
+<section class="section" id="live-ui"><div class="wrap"><div class="head reveal"><div><div class="section-kicker">01 / live interfaces</div><h2 class="big-title">Real UI.<br>Still moving.</h2></div><p>Live AJAYNXT demos embedded directly into the composition instead of static screenshots.</p></div><div class="motion-grid">
 <div class="browser-scene reveal"><div class="browser-shell"><div class="browser-head"><i></i><i></i><i></i><span style="margin-left:8px;font-size:11px;color:var(--muted)">motion-lab.html</span></div><iframe class="browser-frame" src="https://ajaynxt.com/motion-lab.html" title="AJAYNXT motion lab live preview" loading="lazy"></iframe><div class="browser-overlay"></div></div></div>
 <div class="device-scene reveal"><div class="phone one"><div class="phone-screen"><div class="dot"></div><b>Motion-first<br>mobile UI</b><span></span><span></span><div class="tile"></div></div></div><div class="phone two"><div class="phone-screen"><div class="dot"></div><b>Layered<br>interaction</b><span></span><span></span><div class="tile"></div></div></div></div>
 </div></div></section>
@@ -496,7 +510,23 @@ html[data-crazy-theme="light"] .cinema-board{
 <div class="vault-copy"><h3>Color follows<br>the pointer.</h3><p>Canvas spring trail inspired by the tubes cursor, rebuilt without heavy WebGL.</p></div>
 </article>
 
-</div></div></section><section class="cinema-line"><div class="wrap">
+</div></div></section><section class="experiment-library" id="all-experiments"><div class="wrap"><div class="library-shell reveal">
+ <div class="library-head"><div><div class="section-kicker">14 / complete source index</div><h2>All 121.<br>Nothing hidden.</h2><p>The full uploaded animation/UI collection is visible here as an organised index. Search by name or filter by branch; featured implementations above are rebuilt for AJAYNXT rather than pasted blindly.</p></div><div class="library-count">121<small>projects</small></div></div>
+ <div class="library-tools">
+ <input class="library-search" id="library-search" type="search" placeholder="Search 121 projects…" aria-label="Search project library">
+ <button class="library-filter is-active" type="button" data-library-filter="all">All</button>
+ <button class="library-filter" type="button" data-library-filter="3d">3D</button>
+ <button class="library-filter" type="button" data-library-filter="particles">Particles</button>
+ <button class="library-filter" type="button" data-library-filter="ui">UI</button>
+ <button class="library-filter" type="button" data-library-filter="cursor">Cursor</button>
+ <button class="library-filter" type="button" data-library-filter="gallery">Gallery</button>
+ <button class="library-filter" type="button" data-library-filter="games">Games</button>
+ <button class="library-filter" type="button" data-library-filter="stories">Stories</button>
+ <button class="library-filter" type="button" data-library-filter="experiments">Experiments</button>
+ <span class="library-meta" id="library-meta">121 / 121 visible</span>
+ </div>
+ <div class="library-grid" id="experiment-grid" aria-live="polite"></div><div class="library-empty" id="library-empty">No matching project in this branch.</div>
+ </div></div></section><section class="cinema-line" id="cinema"><div class="wrap">
 <div class="head reveal"><div><div class="section-kicker">13 / cinema website line</div><h2 class="big-title">Camera language.<br>Built for the web.</h2></div><p>Three reusable interaction systems inspired by real photography/cinema UX patterns, rebuilt as AJAYNXT components. Switch the entire line between black and light mode.</p></div>
 <div class="cinema-toolbar reveal"><div><strong style="font-size:13px">EXPLORE CRAZY DESIGN / CINEMA LINE</strong><div class="muted" style="font-size:11px;margin-top:4px">Retro camera · filmstrip navigation · expanding portfolio wall</div><span class="crazy-live-name" id="crazy-live-name">PORTRA BLOOM / 400</span></div><div class="cinema-theme" role="group" aria-label="Cinema line theme"><button type="button" data-cinema-theme="dark" aria-pressed="true">BLACK</button><button type="button" data-cinema-theme="light" aria-pressed="false">LIGHT</button></div></div>
 <div class="cinema-board reveal" id="cinema-board" data-theme="dark"><div class="cinema-grid">
@@ -679,5 +709,6 @@ if(!reduce)setInterval(pick,5200);
 <script>
 (()=>{const root=document.documentElement,btn=document.getElementById("crazy-theme-toggle");const saved=localStorage.getItem("crazy_theme")||"dark";const apply=t=>{root.dataset.crazyTheme=t;if(btn)btn.textContent=t==="dark"?"LIGHT":"BLACK";document.querySelector('meta[name="theme-color"]')?.setAttribute("content",t==="dark"?"#08090d":"#f1eee7")};apply(saved);btn?.addEventListener("click",()=>{const t=root.dataset.crazyTheme==="dark"?"light":"dark";localStorage.setItem("crazy_theme",t);apply(t)})})();
 </script><script src="/code-vault.js" defer></script>
+<script src="/lab-map.js" defer></script>
 </body>
 </html>
