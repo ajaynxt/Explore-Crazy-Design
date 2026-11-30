@@ -141,7 +141,7 @@ let active="all";
 if(grid){
  grid.innerHTML=projects.map(p=>`<article class="project-tile filter-enter" data-id="${p.id}" data-cat="${p.category}" data-title="${p.title.toLowerCase()}">
    <div class="project-preview">
-     <iframe title="${p.title} animated preview" data-src="${p.path}" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+     <div class="project-live-mount" data-src="${p.path}" data-title="${p.title}" aria-hidden="true"><span class="project-preview-wait">PREVIEW ON VIEW</span></div>
      <span class="project-live-tag"><i></i> LIVE / ${String(p.id).padStart(3,"0")}</span>
      <button class="project-open" type="button" data-open-demo="${p.id}">OPEN DEMO ↗</button>
    </div>
@@ -159,32 +159,29 @@ if(filterButtons.length){
  filterButtons.forEach(btn=>{btn.setAttribute("role","tab");btn.setAttribute("aria-selected",btn.classList.contains("is-active")?"true":"false");wrap.append(btn)});
 }
 
-let previewObserver;
-function unloadFrame(frame){if(!frame||!frame.dataset.loaded)return;frame.src="about:blank";delete frame.dataset.loaded;frame.closest(".project-preview")?.classList.remove("is-loaded")}
-function loadFrame(frame){if(!frame||frame.dataset.loaded||frame.closest(".project-tile")?.hidden)return;frame.dataset.loaded="1";frame.src=frame.dataset.src;frame.addEventListener("load",()=>frame.closest(".project-preview")?.classList.add("is-loaded"),{once:true})}
-if("IntersectionObserver"in window){
- previewObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
-   const frame=e.target;
-   if(e.isIntersecting){clearTimeout(frame._unloadTimer);loadFrame(frame)}
-   else{clearTimeout(frame._unloadTimer);frame._unloadTimer=setTimeout(()=>unloadFrame(frame),800)}
- }),{rootMargin:"120px 0px",threshold:.01});
- document.querySelectorAll(".project-preview iframe").forEach(f=>previewObserver.observe(f));
-}else document.querySelectorAll(".project-preview iframe").forEach(loadFrame);
-
-function animateVisible(){
- document.querySelectorAll(".project-tile:not([hidden])").forEach((el,i)=>{el.classList.remove("filter-enter");void el.offsetWidth;el.style.animationDelay=Math.min(i,8)*35+"ms";el.classList.add("filter-enter")})
-}
+/* Bound live preview workload; all 121 remain searchable and openable. */
+let previewObserver,queued=0;
+const nearby=new Set(),mounted=new Set();
+const budget=()=>matchMedia("(max-width:680px)").matches?2:6;
+function unloadFrame(host){if(!host)return;host.querySelector("iframe")?.remove();mounted.delete(host);host.closest(".project-preview")?.classList.remove("is-loaded")}
+function loadFrame(host){if(!host||mounted.has(host)||host.closest(".project-tile")?.hidden)return;const frame=document.createElement("iframe");frame.title=host.dataset.title+" animated preview";frame.tabIndex=-1;frame.setAttribute("aria-hidden","true");frame.setAttribute("sandbox","allow-scripts");frame.addEventListener("load",()=>{if(frame.isConnected)host.closest(".project-preview")?.classList.add("is-loaded")},{once:true});frame.src=host.dataset.src;host.append(frame);mounted.add(host)}
+function syncPreviews(){queued=0;const middle=innerHeight/2;const eligible=[...nearby].filter(el=>!el.closest(".project-tile")?.hidden&&!document.hidden).map(el=>{const r=el.getBoundingClientRect();return{el,rank:Math.abs((r.top+r.bottom)/2-middle)}}).sort((a,b)=>a.rank-b.rank).slice(0,budget()).map(x=>x.el);const keep=new Set(eligible);for(const el of mounted)if(!keep.has(el))unloadFrame(el);for(const el of eligible)loadFrame(el)}
+function queuePreviews(){if(!queued)queued=requestAnimationFrame(syncPreviews)}
+if("IntersectionObserver"in window){previewObserver=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)nearby.add(e.target);else nearby.delete(e.target)}queuePreviews()},{rootMargin:"80px 0px",threshold:0});document.querySelectorAll(".project-live-mount").forEach(f=>previewObserver.observe(f))}
+else{function scan(){nearby.clear();document.querySelectorAll(".project-live-mount").forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>=0&&r.top<=innerHeight&&!el.closest(".project-tile")?.hidden)nearby.add(el)});queuePreviews()}addEventListener("scroll",scan,{passive:true});scan()}
+addEventListener("resize",queuePreviews,{passive:true});document.addEventListener("visibilitychange",queuePreviews);
+function animateVisible(){const els=[...document.querySelectorAll(".project-tile:not([hidden])")];for(const el of els)el.classList.remove("filter-enter");requestAnimationFrame(()=>{els.slice(0,8).forEach((el,i)=>{el.style.animationDelay=i*25+"ms";el.classList.add("filter-enter")})})}
 function render(){
  const q=(search?.value||"").trim().toLowerCase();let shown=0;
  document.querySelectorAll(".project-tile").forEach(el=>{
    const show=(active==="all"||el.dataset.cat===active)&&(!q||el.dataset.title.includes(q));
    el.hidden=!show;
-   const frame=el.querySelector("iframe");
-   if(show){shown++;previewObserver?.observe(frame)}else{previewObserver?.unobserve(frame);unloadFrame(frame)}
+   const frame=el.querySelector(".project-live-mount");
+   if(show){shown++;previewObserver?.observe(frame)}else{previewObserver?.unobserve(frame);nearby.delete(frame);unloadFrame(frame)}
  });
  if(meta)meta.textContent=shown+" / 121 LIVE DEMOS";
  empty?.classList.toggle("is-on",shown===0);
- animateVisible();
+ queuePreviews();animateVisible();
 }
 filterButtons.forEach(btn=>btn.addEventListener("click",()=>{
  active=btn.dataset.libraryFilter;
@@ -203,7 +200,7 @@ document.querySelectorAll("[data-branch-count]").forEach(el=>{const k=el.dataset
 
 /* full demo modal */
 const modal=document.createElement("dialog");modal.className="demo-modal";modal.id="demo-modal";
-modal.innerHTML=`<div class="demo-modal-shell"><div class="demo-modal-top"><div><small>AJAYNXT / CRAZY LAB</small><b id="demo-modal-title">LIVE DEMO</b></div><div class="demo-modal-actions"><a id="demo-new-tab" target="_blank" rel="noopener">OPEN NEW TAB ↗</a><button id="demo-modal-close" type="button" aria-label="Close demo">×</button></div></div><div class="demo-modal-stage"><iframe id="demo-modal-frame" title="AJAYNXT animation demo"></iframe></div></div>`;
+modal.innerHTML=`<div class="demo-modal-shell"><div class="demo-modal-top"><div><small>AJAYNXT / CRAZY LAB</small><b id="demo-modal-title">LIVE DEMO</b></div><div class="demo-modal-actions"><a id="demo-new-tab" target="_blank" rel="noopener">OPEN NEW TAB ↗</a><button id="demo-modal-close" type="button" aria-label="Close demo">×</button></div></div><div class="demo-modal-stage"><iframe id="demo-modal-frame" sandbox="allow-scripts" title="AJAYNXT animation demo"></iframe></div></div>`;
 document.body.append(modal);
 const modalFrame=modal.querySelector("#demo-modal-frame"),modalTitle=modal.querySelector("#demo-modal-title"),newTab=modal.querySelector("#demo-new-tab");
 function openDemo(id){
