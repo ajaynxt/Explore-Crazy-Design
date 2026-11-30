@@ -18,6 +18,15 @@ function target(p,w,h){const a=p.i/pts.length*Math.PI*2;if(mode==="sphere"){cons
 function draw(){if(!visible)return;const r=host.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);t+=.012;for(const p of pts){const [tx,ty]=target(p,r.width,r.height);p.vx+=(tx-p.x)*.018;p.vy+=(ty-p.y)*.018;p.vx*=.9;p.vy*=.9;p.x+=p.vx;p.y+=p.vy;const hue=(p.i*4+t*80)%360;ctx.fillStyle="hsla("+hue+",82%,60%,.82)";ctx.beginPath();ctx.arc(p.x,p.y,1.8+(p.i%4)*.35,0,Math.PI*2);ctx.fill()}if(!reduce)raf=requestAnimationFrame(draw)}
 new ResizeObserver(resize).observe(host);resize();draw();new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!reduce){cancelAnimationFrame(raf);draw()}else cancelAnimationFrame(raf)},{threshold:.05}).observe(host);document.querySelectorAll("[data-particle-mode]").forEach(b=>b.addEventListener("click",()=>mode=b.dataset.particleMode))}
 
+
+/* 03 + 04 single-frame tabs */
+document.querySelectorAll("[data-vault-duo]").forEach(btn=>btn.addEventListener("click",()=>{
+ const key=btn.dataset.vaultDuo;
+ document.querySelectorAll("[data-vault-duo]").forEach(x=>{const on=x===btn;x.classList.toggle("is-active",on);x.setAttribute("aria-selected",on?"true":"false")});
+ document.querySelectorAll("[data-vault-duo-panel]").forEach(p=>{const on=p.dataset.vaultDuoPanel===key;p.classList.toggle("is-active",on);p.setAttribute("aria-hidden",on?"false":"true")});
+ if(key==="particles") requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));
+}));
+
 /* circular slider */
 const orbit=byId("vault-slider-orbit"),sItems=[...document.querySelectorAll(".slider-orbit .s-item")],sTitle=byId("vault-slider-title"),sMeta=byId("vault-slider-meta");let sIndex=0;const titles=["CAMERA WORLD","LIQUID UI","PORTAL SYSTEM","PARTICLE LAB","PRODUCT DEPTH","COLOR TRAIL"];
 function sliderMove(dir){sIndex=(sIndex+dir+sItems.length)%sItems.length;orbit?.style.setProperty("transform","translateY(-50%) rotate("+(-sIndex*60)+"deg)");sItems.forEach((x,i)=>{x.classList.toggle("active",i===sIndex);x.style.transform="rotate("+(i*60+sIndex*60)+"deg) translateX(175px) rotate("+(-i*60)+"deg)"});if(sTitle)sTitle.textContent=titles[sIndex];if(sMeta)sMeta.textContent="0"+(sIndex+1)+" / 06 · COLOR SYSTEM"}
