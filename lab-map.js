@@ -140,7 +140,7 @@ const counts=projects.reduce((a,p)=>(a[p.category]=(a[p.category]||0)+1,a),{});
 const grid=document.getElementById("experiment-grid"),meta=document.getElementById("library-meta"),search=document.getElementById("library-search"),empty=document.getElementById("library-empty");
 if(!grid)return;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)"),mobile=matchMedia("(max-width:760px)");
-let active="all",rows=[],visible=false,raf=0,last=0,modalOpen=false,refresh=0;
+let active="all",rows=[],visible=false,raf=0,last=0,modalOpen=false,refresh=0,page=0;const pageSize=12;
 const mounted=new Map(),missing=new Set();
 const icons={"3d":"◇",particles:"✳",ui:"▤",cursor:"↗",gallery:"▧",games:"✚",stories:"♡",experiments:"✦"};
 const make=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;return e};
@@ -162,9 +162,9 @@ function updateFrames(){
  const wanted=[];
  for(const row of rows){const clip=row.clip.getBoundingClientRect();if(clip.bottom<0||clip.top>innerHeight)continue;const mid=(clip.left+clip.right)/2;
   const candidates=[...row.track.children].map(el=>({el,r:el.getBoundingClientRect()})).filter(({r})=>Math.min(r.right,clip.right)-Math.max(r.left,clip.left)>r.width*.65).sort((a,b)=>Math.abs((a.r.left+a.r.right)/2-mid)-Math.abs((b.r.left+b.r.right)/2-mid));
-  wanted.push(...candidates.slice(0,mobile.matches?1:2).map(({el})=>el.querySelector(".project-live-mount")));
+  wanted.push(...candidates.slice(0,1).map(({el})=>el.querySelector(".project-live-mount")));
  }
- const keep=new Set(wanted);for(const host of mounted.keys())if(!keep.has(host))detach(host);for(const host of wanted)attach(host);
+ wanted.splice(1);const keep=new Set(wanted);for(const host of mounted.keys())if(!keep.has(host))detach(host);for(const host of wanted)attach(host);
 }
 function rowFor(list,idx){
  const clip=make("div","aj-loop-row"),track=make("div","aj-loop-track");clip.setAttribute("aria-label",idx===0?"Slow moving experiments":"Faster moving experiments");
@@ -190,16 +190,17 @@ function tick(now){raf=0;if(!visible||document.hidden||modalOpen)return;const dt
  raf=requestAnimationFrame(tick);
 }
 function run(){cancelAnimationFrame(raf);raf=0;last=0;if(!visible||document.hidden||modalOpen){clearFrames();return}updateFrames();raf=requestAnimationFrame(tick)}
+const pagination=make("div","library-pagination"),prev=make("button"),next=make("button"),pageLabel=make("span");prev.type=next.type="button";prev.textContent="← Previous";next.textContent="Next →";pageLabel.setAttribute("aria-live","polite");pagination.append(prev,pageLabel,next);grid.after(pagination);prev.addEventListener("click",()=>{page--;render()});next.addEventListener("click",()=>{page++;render()});
 function render(){
  clearFrames();grid.replaceChildren();rows=[];
  const q=(search?.value||"").trim().toLowerCase();const list=projects.filter(p=>(active==="all"||p.category===active)&&(!q||p.title.toLowerCase().includes(q)));
- if(meta)meta.textContent=list.length+" / 121 projects";
+ const pages=Math.max(1,Math.ceil(list.length/pageSize));page=Math.max(0,Math.min(page,pages-1));const shown=list.slice(page*pageSize,(page+1)*pageSize);if(meta)meta.textContent=list.length+" / 121 projects";pageLabel.textContent=list.length?`${page*pageSize+1}–${Math.min((page+1)*pageSize,list.length)} of ${list.length} · Page ${page+1}/${pages}`:"No results";prev.disabled=page===0;next.disabled=page>=pages-1;pagination.hidden=!list.length;
  empty?.classList.toggle("is-on",!list.length);
- if(list.length){const groups=list.length<=4?[list]:[list.filter((_,i)=>i%2===0),list.filter((_,i)=>i%2===1)];rows=groups.filter(x=>x.length).map(rowFor)}
+ if(shown.length){const groups=shown.length<=4?[shown]:[shown.filter((_,i)=>i%2===0),shown.filter((_,i)=>i%2===1)];rows=groups.filter(x=>x.length).map(rowFor)}
  run();
 }
-const filters=[...document.querySelectorAll("[data-library-filter]")];if(filters.length){const tabs=make("div","library-tabs");tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Animation categories");filters[0].before(tabs);for(const b of filters){tabs.append(b);b.setAttribute("aria-pressed",String(b.dataset.libraryFilter===active));b.addEventListener("click",()=>{active=b.dataset.libraryFilter;for(const x of filters){const on=x===b;x.classList.toggle("is-active",on);x.setAttribute("aria-pressed",String(on))}render()})}}
-search?.addEventListener("input",render);
+const filters=[...document.querySelectorAll("[data-library-filter]")];if(filters.length){const tabs=make("div","library-tabs");tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Animation categories");filters[0].before(tabs);for(const b of filters){tabs.append(b);b.setAttribute("aria-pressed",String(b.dataset.libraryFilter===active));b.addEventListener("click",()=>{active=b.dataset.libraryFilter;page=0;for(const x of filters){const on=x===b;x.classList.toggle("is-active",on);x.setAttribute("aria-pressed",String(on))}render()})}}
+search?.addEventListener("input",()=>{page=0;render()});
 document.querySelectorAll("[data-lab-filter]").forEach(b=>b.addEventListener("click",()=>{filters.find(x=>x.dataset.libraryFilter===b.dataset.labFilter)?.click();document.getElementById("all-experiments")?.scrollIntoView({block:"start",behavior:reduce.matches?"auto":"smooth"})}));
 document.querySelectorAll("[data-branch-count]").forEach(el=>el.textContent=(counts[el.dataset.branchCount]||0)+" projects");
 const modal=make("dialog","demo-modal");modal.id="demo-modal";modal.innerHTML='<div class="demo-modal-shell"><div class="demo-modal-top"><div><small>AJAYNXT / CRAZY LAB</small><b id="demo-modal-title"></b></div><div class="demo-modal-actions"><a id="demo-new-tab" target="_blank" rel="noopener">OPEN NEW TAB ↗</a><button type="button" id="demo-modal-close" aria-label="Close demo">×</button></div></div><div class="demo-modal-stage"><iframe id="demo-modal-frame" sandbox="allow-scripts" title="Interactive demo"></iframe></div></div>';document.body.append(modal);
