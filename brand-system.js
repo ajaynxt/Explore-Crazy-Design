@@ -40,7 +40,7 @@ if(vault&&!vault.querySelector(".aj-section-signature")){
 const lib=document.querySelector("#all-experiments .library-shell");
 if(lib&&!lib.querySelector(".aj-section-signature")){
   const d=document.createElement("div");d.className="aj-section-signature";d.style.padding="14px 18px 18px";
-  d.innerHTML='<b>AJAYNXT / 121-PROJECT LIBRARY</b><span>Original source names retained · presentation reorganised for the AJAYNXT Crazy Lab.</span>';
+  d.innerHTML='<b>AJAYNXT / LIVE PROJECT LIBRARY</b><span>Actual client websites and portfolio concepts · direct links to each original project.</span>';
   lib.appendChild(d);
 }
 })();
