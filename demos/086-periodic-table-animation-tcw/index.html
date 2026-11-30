@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Anime.js Periodic Table Auto Layout animation</title><link rel="stylesheet" href="style.css">
+
+  <style>.ajaynxt-demo-brand{position:fixed;right:10px;bottom:10px;z-index:2147483647;display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(5,7,12,.64);backdrop-filter:blur(10px);color:#fff;font:800 8px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none}.ajaynxt-demo-brand img{width:14px;height:14px;object-fit:contain}</style></head>
+    
+  <body>
+  <div class="controls">
+  <div class="controls-group display br">
+    <button class="is-active toggle" id="table">table</button>
+    <button class="toggle" id="sphere">sphere</button>
+    <button class="toggle" id="helix">helix</button>
+    <button class="toggle" id="grid">grid</button>
+  </div>
+</div>
+<div id="scene">
+  <div id="scene-content" data-layout="table"></div>
+</div>
+<div class="credits">
+  3D transform calculations ported from this three.js <a href="https://threejs.org/examples/css3d_periodictable.html" target="_blank">demo</a>.
+</div>
+<template id="element">
+  <button class="element" data-color="0">
+    <div class="element-number"></div>
+    <div class="element-symbol"></div>
+    <div class="element-title"></div>
+    <div class="element-description"></div>
+  </button>
+</template>
+    <script type="module" src="./script.js"></script>
+
+  <div class="ajaynxt-demo-brand"><img src="https://ajaynxt.com/assets/brand/logo.png" alt=""><span>AJAYNXT · CRAZY LAB</span></div></body>
+  
+</html>
