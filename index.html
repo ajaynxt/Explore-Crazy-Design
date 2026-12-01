@@ -430,7 +430,19 @@ iframe[data-preview-src]{background:linear-gradient(135deg,#fff9ed,#e6e9ff)}
 @media(max-width:520px){#immersive-experiences.nx-worlds{width:calc(100% - 24px);padding:14px;margin:20px auto 40px;border-radius:18px;scroll-margin-top:75px}#immersive-experiences .nx-world-grid{gap:10px}#immersive-experiences .nx-world-meta{padding:11px;min-height:75px}#immersive-experiences .nx-world-meta small{font-size:9px}#immersive-experiences .nx-world-cover>span{font-size:15px}}
 @media(max-width:340px){#immersive-experiences .nx-world-grid{grid-template-columns:1fr}}
 </style>
-</head>
+<style id="nx-actual-preview-css">
+/* Actual source captures and full-size scaled live frames. */
+#experiment-grid .project-live-mount{position:absolute;inset:0;overflow:hidden;background:#f0f1f3}
+#experiment-grid .project-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+#experiment-grid .has-poster .aj-demo-art,#experiment-grid .has-poster .project-preview-wait{display:none}
+#experiment-grid .project-preview iframe,#experiment-grid .project-preview.is-loaded iframe{width:960px;height:600px;left:0;top:0;transform-origin:0 0;transform:scale(var(--preview-scale,.33));z-index:2}
+#experiment-grid .project-preview:after{display:none}
+#experiment-grid .project-tile{background:#fff;border-color:#dce0e7;color:#161c29}
+#experiment-grid .project-info{min-height:68px}
+#experiment-grid .project-info h3{color:#161c29}
+#experiment-grid .project-info small{color:#69707c}
+#experiment-grid .project-cat{color:#526078}
+</style></head>
 <body>
 <div class="noise"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <header class="top"><a class="brand" href="https://ajaynxt.com/"><img src="https://ajaynxt.com/assets/brand/logo.png" alt="" width="32" height="32" decoding="async"><span>AJAYNXT / CRAZY LAB</span></a><nav><a class="pill hide-m featured-ui" href="https://ajaynxt.com/showcase.html">UI/UX Showcase</a><a class="pill hide-m" href="#lab-map">Lab Map</a><a class="pill hide-m" href="#all-experiments">121 Projects</a><a class="pill featured-crazy" href="#immersive-experiences">New designs</a><a class="pill" href="https://ajaynxt.com/">Home</a></nav></header>
